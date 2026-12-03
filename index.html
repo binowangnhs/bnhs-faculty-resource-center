@@ -55,7 +55,7 @@
           BINOWANG NHS Faculty Resource Center (BFRC)
         </h2>
         <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
-          <strong>Centralizing Excellence in Teaching and Learning.</strong> Access, share, edit, and download standardized Term Examinations, Budgets of Work (BOW), Tables of Specifications (TOS), and Daily Lesson Logs (DLL) across Junior and Senior High School subjects.
+          <strong>Centralizing Excellence in Teaching and Learning.</strong> Preview, share, edit, and download standardized Term Examinations, Budgets of Work (BOW), Tables of Specifications (TOS), and Daily Lesson Logs (DLL) across Junior and Senior High School subjects.
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="#repository" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow transition">
@@ -161,6 +161,35 @@
       <p>Centralizing Excellence in Teaching and Learning • Powered by GitHub Pages</p>
     </div>
   </footer>
+
+  <!-- Document Preview Modal -->
+  <div id="previewModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 z-50">
+    <div class="bg-white rounded-2xl max-w-5xl w-full h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Preview Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 mb-0.5">
+            <span id="prevBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-slate-950"></span>
+            <span id="prevFileName" class="text-[11px] text-slate-400 truncate"></span>
+          </div>
+          <h3 id="prevTitle" class="text-sm sm:text-base font-extrabold truncate">Document Preview</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="prevDownloadBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition">
+            Download File
+          </button>
+          <button onclick="closePreviewModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Body -->
+      <div id="previewContainer" class="flex-1 bg-slate-100 overflow-auto flex items-center justify-center p-4">
+        <!-- Dynamic preview content injected here -->
+      </div>
+    </div>
+  </div>
 
   <!-- Upload Modal -->
   <div id="uploadModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
@@ -387,7 +416,7 @@
         author: "BFRC Academic Committee",
         date: "2026-08-10",
         fileName: "G7_Science_Term1_TOS.txt",
-        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 7 Science - Term 1 Table of Specifications\n1. Scientific Investigation - 25%\n2. Pure Substances and Mixtures - 35%\n3. Solutions and Concentrations - 40%")
+        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 7 Science - Term 1 Table of Specifications\n\n1. Scientific Investigation & Fair Testing - 25% (12 Items)\n2. Pure Substances and Mixtures - 35% (18 Items)\n3. Solutions, Solubility & Concentrations - 40% (20 Items)\n\nTotal Items: 50 | Passing Standard: 75%")
       },
       {
         id: "seed-2",
@@ -399,7 +428,7 @@
         author: "SHS Mathematics Department",
         date: "2026-08-12",
         fileName: "G11_GenMath_Term1_BOW.txt",
-        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 11 General Mathematics - Term 1 Budget of Work\nWeek 1-2: Functions and Their Graphs\nWeek 3-4: Rational Functions\nWeek 5-6: Inverse, Exponential, and Logarithmic Functions")
+        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 11 General Mathematics - Term 1 Budget of Work\n\nWeek 1-2: Functions, Piecewise Functions, and Operations on Functions\nWeek 3-4: Rational Functions, Equations, and Inequalities\nWeek 5-6: Inverse, Exponential, and Logarithmic Functions")
       },
       {
         id: "seed-3",
@@ -411,11 +440,12 @@
         author: "SHS TVL / Academic Coordinator",
         date: "2026-09-01",
         fileName: "G12_WorkEmersion_Term3_DLL.txt",
-        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 12 Specialized Work Emersion - Term 3 DLL\nObjectives: Workplace Ethics, Safety Standards, Portfolio Documentation.")
+        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 12 Specialized Work Emersion - Term 3 Daily Lesson Log\n\nI. OBJECTIVES:\n- Demonstrate workplace ethics, confidentiality, and occupational safety standards.\n- Prepare daily accomplishment logs and immersion portfolio requirements.")
       }
     ];
 
     let documents = JSON.parse(localStorage.getItem("bfrc_documents") || "null") || SAMPLE_DOCS;
+    let activeBlobUrl = null;
 
     function getSubjectsFor(grade, term) {
       if (["Grade 7", "Grade 8", "Grade 9", "Grade 10"].includes(grade)) return CURRICULUM.JHS;
@@ -496,25 +526,142 @@
             <h4 class="font-bold text-slate-900 text-base leading-snug mb-1">${doc.title}</h4>
             <p class="text-xs font-semibold text-blue-700 mb-3">${doc.subject}</p>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div class="text-[11px] text-slate-500 truncate">
-              <p class="font-semibold text-slate-700 truncate">${doc.author}</p>
-              <p>${doc.date}</p>
+          <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span class="font-semibold text-slate-700 truncate">${doc.author}</span>
+              <span class="shrink-0">${doc.date}</span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openEditModal('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
-                Edit
-              </button>
-              <button onclick="deleteDoc('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
-                Delete
-              </button>
-              <button onclick="downloadDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition">
-                Download
-              </button>
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEditModal('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                  Edit
+                </button>
+                <button onclick="deleteDoc('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                  Delete
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="previewDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold transition">
+                  View
+                </button>
+                <button onclick="downloadDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition">
+                  Download
+                </button>
+              </div>
             </div>
           </div>
         </div>
       `).join("");
+    }
+
+    function base64ToBlob(base64, mimeType) {
+      const byteCharacters = atob(base64);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      return new Blob([byteArray], { type: mimeType });
+    }
+
+    async function previewDoc(id) {
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return;
+
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+
+      document.getElementById("prevTitle").textContent = doc.title;
+      document.getElementById("prevBadge").textContent = `${doc.grade} • ${doc.term} • ${doc.category}`;
+      document.getElementById("prevFileName").textContent = doc.fileName || "";
+      document.getElementById("prevDownloadBtn").onclick = () => downloadDoc(doc.id);
+
+      const container = document.getElementById("previewContainer");
+      const ext = (doc.fileName || "").split(".").pop().toLowerCase();
+
+      openModal("previewModal");
+
+      // 1. PDF Preview
+      if (ext === "pdf") {
+        if (doc.contentBase64) {
+          const blob = base64ToBlob(doc.contentBase64, "application/pdf");
+          activeBlobUrl = URL.createObjectURL(blob);
+          container.innerHTML = `<iframe src="${activeBlobUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+        } else if (doc.downloadUrl) {
+          const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(doc.downloadUrl)}&embedded=true`;
+          container.innerHTML = `<iframe src="${viewerUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+        }
+        return;
+      }
+
+      // 2. Plain Text Preview
+      if (ext === "txt") {
+        let textContent = "";
+        if (doc.contentBase64) {
+          textContent = atob(doc.contentBase64);
+        } else if (doc.downloadUrl) {
+          container.innerHTML = `<p class="text-sm text-slate-500">Loading document text...</p>`;
+          try {
+            const res = await fetch(doc.downloadUrl);
+            textContent = await res.text();
+          } catch (e) {
+            textContent = "Unable to load remote text preview. Please click Download File.";
+          }
+        }
+        container.innerHTML = `
+          <div class="w-full h-full bg-white rounded-xl border border-slate-200 p-6 overflow-auto shadow-inner">
+            <pre class="whitespace-pre-wrap font-sans text-sm text-slate-800 leading-relaxed">${escapeHtml(textContent)}</pre>
+          </div>`;
+        return;
+      }
+
+      // 3. Microsoft Office Documents (.doc, .docx, .xls, .xlsx, .ppt, .pptx)
+      if (["doc", "docx", "xls", "xlsx", "ppt", "pptx"].includes(ext)) {
+        if (doc.downloadUrl) {
+          const officeViewer = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(doc.downloadUrl)}`;
+          container.innerHTML = `<iframe src="${officeViewer}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+        } else {
+          container.innerHTML = `
+            <div class="max-w-md bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 font-extrabold flex items-center justify-center mx-auto mb-3 text-sm uppercase">${ext}</div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">Local Office File Ready</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-5">
+                Online preview for <strong>.${ext}</strong> files activates automatically once synced to your public GitHub repository. You can download and open this local file directly right now.
+              </p>
+              <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold shadow transition">
+                Download ${doc.fileName}
+              </button>
+            </div>`;
+        }
+        return;
+      }
+
+      // 4. Fallback for other file formats
+      container.innerHTML = `
+        <div class="max-w-md bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+          <h4 class="font-bold text-slate-900 text-base mb-2">Preview Unavailable for .${ext}</h4>
+          <p class="text-xs text-slate-600 mb-5">Click below to download <strong>${doc.fileName}</strong> to your device.</p>
+          <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold">
+            Download File
+          </button>
+        </div>`;
+    }
+
+    function closePreviewModal() {
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+      document.getElementById("previewContainer").innerHTML = "";
+      closeModal("previewModal");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
 
     async function handleUpload(e) {
