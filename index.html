@@ -83,6 +83,9 @@
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#analytics" class="hidden lg:inline-flex px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 border border-emerald-700/60 text-xs font-semibold text-emerald-200 transition">
+            Monitoring &amp; Analytics
+          </a>
           <button onclick="openModal('githubModal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
             <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             <span class="hidden md:inline">GitHub Sync</span>
@@ -98,32 +101,32 @@
     </header>
 
     <!-- Hero Banner -->
-    <section class="hero-gradient text-white py-10 sm:py-14 border-b border-slate-800">
+    <section class="hero-gradient text-white py-10 sm:py-12 border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold mb-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold mb-3">
             Grades 7–12 Official Academic Repository • Terms 1, 2 &amp; 3
           </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2.5">
             BINOWANG NHS Faculty Resource Center (BFRC)
           </h2>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
             <strong>Centralizing Excellence in Teaching and Learning.</strong> Preview, share, edit, and download standardized Term Examinations, Budgets of Work (BOW), Tables of Specifications (TOS), and Daily Lesson Logs (DLL) across Junior and Senior High School subjects.
           </p>
           <div class="flex flex-wrap gap-3">
             <a href="#repository" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow transition">
               Browse Document Bank
             </a>
-            <button onclick="openModal('uploadModal')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
-              Contribute Faculty File
-            </button>
+            <a href="#analytics" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+              ICT Coordinator Compliance Monitor
+            </a>
           </div>
         </div>
 
         <!-- Quick Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-7">
           <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
-            <p class="text-xs text-slate-300">Total Documents</p>
+            <p class="text-xs text-slate-300">Total Uploaded</p>
             <p id="statTotal" class="text-2xl font-extrabold text-white mt-0.5">0</p>
           </div>
           <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
@@ -137,6 +140,85 @@
           <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
             <p class="text-xs text-slate-300">Daily Lesson Logs</p>
             <p id="statDll" class="text-2xl font-extrabold text-sky-300 mt-0.5">0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ICT COORDINATOR ANALYTICS & LACKING DOCUMENTS MONITOR ==================== -->
+    <section id="analytics" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-400 text-[11px] font-extrabold uppercase tracking-wide">
+                ICT Coordinator Dashboard
+              </span>
+              <span id="overallComplianceBadge" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-bold">
+                0% Overall Completion
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+              Grade Level Upload Analytics &amp; Lacking Documents Monitor
+            </h3>
+            <p class="text-xs text-slate-500">
+              Tracks uploaded files vs. required curriculum deliverables across Grades 7–12 so low-uploading grade levels can be called out immediately.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div>
+              <label class="sr-only">Monitor Term</label>
+              <select id="analyticsTermSelect" onchange="renderAnalyticsDashboard()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-slate-50 text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none">
+                <option value="Term 1">Monitoring: Term 1</option>
+                <option value="Term 2">Monitoring: Term 2</option>
+                <option value="Term 3">Monitoring: Term 3</option>
+                <option value="ALL">Monitoring: Full Year (All 3 Terms)</option>
+              </select>
+            </div>
+            <button onclick="copyCallOutReport()" id="copyCalloutBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <span>Copy Faculty Call-Out Notice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Column Analytics Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Graphical Bar Chart per Grade Level -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-sm font-extrabold text-slate-900">Uploads per Grade Level (Graphical View)</h4>
+                <span class="text-[11px] text-slate-500">Click any bar to filter</span>
+              </div>
+              <div id="gradeBarChart" class="space-y-3.5">
+                <!-- Dynamic horizontal & vertical visual bars rendered here -->
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-5 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> On Track (&ge;75%)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> In Progress (35–74%)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Low / Call-Out (&lt;35%)</span>
+            </div>
+          </div>
+
+          <!-- Right: Lacking Documents Breakdown Across All Levels -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-extrabold text-slate-900">Lacking Documents Across All Levels</h4>
+              <span id="totalLackingBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">
+                0 Lacking
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 mb-3">
+              Required per subject: <strong>Term Exam</strong>, <strong>BOW</strong>, <strong>TOS</strong>, and <strong>DLL</strong>. Expand any grade level below to view specific missing subjects.
+            </p>
+            <div id="lackingDocsContainer" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+              <!-- Dynamic accordion cards per grade level rendered here -->
+            </div>
           </div>
         </div>
       </div>
@@ -467,13 +549,18 @@
 
   <script>
     // ==================== SECURITY CONFIGURATION ====================
-    // Unified Faculty Login Credentials
     const FACULTY_USER = "bnhs304349";
     const FACULTY_PASS = "Ch304349bino!";
-
-    // ICT Coordinator Passkey required before any document can be deleted
-    // You may customize this passkey anytime here:
     const ICT_COORDINATOR_PASSKEY = "ICT@304349";
+
+    const ALL_GRADES = ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"];
+    const ALL_TERMS = ["Term 1", "Term 2", "Term 3"];
+    const REQUIRED_CATEGORIES = [
+      { key: "Term Examination", short: "Term Exam" },
+      { key: "Budget of Work (BOW)", short: "BOW" },
+      { key: "Table of Specifications (TOS)", short: "TOS" },
+      { key: "Daily Lesson Log (DLL)", short: "DLL" }
+    ];
 
     function togglePasswordVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
@@ -600,6 +687,7 @@
 
     let documents = JSON.parse(localStorage.getItem("bfrc_documents") || "null") || SAMPLE_DOCS;
     let activeBlobUrl = null;
+    let latestGradeStats = [];
 
     function getSubjectsFor(grade, term) {
       if (["Grade 7", "Grade 8", "Grade 9", "Grade 10"].includes(grade)) return CURRICULUM.JHS;
@@ -614,6 +702,195 @@
       ])];
     }
 
+    // ==================== GRAPHICAL ANALYTICS & LACKING MONITOR ====================
+    function renderAnalyticsDashboard() {
+      const selectedTerm = document.getElementById("analyticsTermSelect").value;
+      const termsToAudit = selectedTerm === "ALL" ? ALL_TERMS : [selectedTerm];
+
+      let totalUploadedAcrossGrades = 0;
+      let totalExpectedAcrossGrades = 0;
+      let totalLackingAcrossGrades = 0;
+
+      latestGradeStats = ALL_GRADES.map(grade => {
+        let expectedCount = 0;
+        let satisfiedCount = 0;
+        let rawUploadedInScope = documents.filter(d => d.grade === grade && (selectedTerm === "ALL" || d.term === selectedTerm)).length;
+        const missingList = [];
+
+        termsToAudit.forEach(term => {
+          const subjects = getSubjectsFor(grade, term);
+          subjects.forEach(subject => {
+            REQUIRED_CATEGORIES.forEach(cat => {
+              expectedCount++;
+              const hasDoc = documents.some(d =>
+                d.grade === grade &&
+                d.term === term &&
+                d.subject === subject &&
+                d.category === cat.key
+              );
+              if (hasDoc) {
+                satisfiedCount++;
+              } else {
+                missingList.push({
+                  term,
+                  subject,
+                  category: cat.short,
+                  fullCategory: cat.key
+                });
+              }
+            });
+          });
+        });
+
+        const lackingCount = expectedCount - satisfiedCount;
+        const pct = expectedCount > 0 ? Math.round((satisfiedCount / expectedCount) * 100) : 0;
+
+        totalUploadedAcrossGrades += satisfiedCount;
+        totalExpectedAcrossGrades += expectedCount;
+        totalLackingAcrossGrades += lackingCount;
+
+        return {
+          grade,
+          rawUploaded: rawUploadedInScope,
+          satisfied: satisfiedCount,
+          expected: expectedCount,
+          lacking: lackingCount,
+          pct,
+          missingList
+        };
+      });
+
+      const overallPct = totalExpectedAcrossGrades > 0
+        ? Math.round((totalUploadedAcrossGrades / totalExpectedAcrossGrades) * 100)
+        : 0;
+
+      document.getElementById("overallComplianceBadge").textContent = `${overallPct}% Overall Compliance (${selectedTerm === "ALL" ? "All Terms" : selectedTerm})`;
+      document.getElementById("totalLackingBadge").textContent = `${totalLackingAcrossGrades} Lacking Files`;
+
+      // Render Graphical Bar Chart
+      const chartContainer = document.getElementById("gradeBarChart");
+      chartContainer.innerHTML = latestGradeStats.map(stat => {
+        let barColor = "bg-rose-500";
+        let statusTag = `<span class="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">Call-Out Needed</span>`;
+        if (stat.pct >= 75) {
+          barColor = "bg-emerald-500";
+          statusTag = `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">On Track</span>`;
+        } else if (stat.pct >= 35) {
+          barColor = "bg-amber-400";
+          statusTag = `<span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">In Progress</span>`;
+        }
+
+        const barWidth = Math.max(stat.pct, stat.rawUploaded > 0 ? 4 : 0);
+
+        return `
+          <div onclick="filterByGradeFromChart('${stat.grade}')" class="cursor-pointer group bg-white rounded-xl border border-slate-200/90 p-3 hover:border-blue-400 transition">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-900 group-hover:text-blue-700">${stat.grade}</span>
+                ${statusTag}
+              </div>
+              <div class="text-xs font-bold text-slate-700">
+                <span class="text-blue-700">${stat.satisfied}</span> / ${stat.expected} <span class="text-slate-400 font-normal">(${stat.pct}%)</span>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
+              <span>Total Files Uploaded: <strong>${stat.rawUploaded}</strong></span>
+              <span class="text-rose-600 font-semibold">Lacking: ${stat.lacking}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Lacking Documents Breakdown
+      const lackingContainer = document.getElementById("lackingDocsContainer");
+      lackingContainer.innerHTML = latestGradeStats.map(stat => {
+        if (stat.lacking === 0) {
+          return `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-900">${stat.grade}</span>
+              <span class="text-xs font-bold text-emerald-700">100% Complete — No Lacking Documents</span>
+            </div>`;
+        }
+
+        // Group missing items by subject for clean readability
+        const bySubject = {};
+        stat.missingList.forEach(item => {
+          const key = selectedTerm === "ALL" ? `${item.subject} (${item.term})` : item.subject;
+          if (!bySubject[key]) bySubject[key] = [];
+          bySubject[key].push(item.category);
+        });
+
+        const subjectRows = Object.entries(bySubject).map(([subj, cats]) => `
+          <div class="py-1.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="text-[11px] font-bold text-slate-800">${subj}</span>
+            <div class="flex flex-wrap gap-1">
+              ${cats.map(c => `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold">Missing: ${c}</span>`).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <details class="bg-white border border-slate-200 rounded-xl overflow-hidden group">
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between bg-white hover:bg-slate-50 select-none">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-900">${stat.grade}</span>
+                <span class="text-[11px] text-slate-500">(${stat.pct}% uploaded)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">${stat.lacking} Lacking</span>
+                <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">&#9662;</span>
+              </div>
+            </summary>
+            <div class="px-3.5 py-2 bg-slate-50/70 border-t border-slate-100 max-h-48 overflow-y-auto">
+              ${subjectRows}
+            </div>
+          </details>
+        `;
+      }).join("");
+    }
+
+    function filterByGradeFromChart(grade) {
+      document.getElementById("filterGrade").value = grade;
+      const monitorTerm = document.getElementById("analyticsTermSelect").value;
+      document.getElementById("filterTerm").value = monitorTerm;
+      handleGradeFilterChange();
+      document.getElementById("repository").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyCallOutReport() {
+      const selectedTerm = document.getElementById("analyticsTermSelect").value;
+      const scopeLabel = selectedTerm === "ALL" ? "All Terms (Terms 1–3)" : selectedTerm;
+
+      const lowGrades = [...latestGradeStats].sort((a, b) => a.pct - b.pct);
+      let report = `BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\n`;
+      report += `FACULTY UPLOAD MONITORING REPORT — ${scopeLabel.toUpperCase()}\n`;
+      report += `==================================================\n`;
+      report += `Good day BNHS Teachers! Below is our current document submission status per grade level:\n\n`;
+
+      lowGrades.forEach(stat => {
+        const statusFlag = stat.pct < 35 ? "[LOW UPLOADS - PLEASE PRIORITIZE]" : stat.pct < 75 ? "[IN PROGRESS]" : "[ON TRACK]";
+        report += `• ${stat.grade}: ${stat.satisfied}/${stat.expected} files (${stat.pct}%) — ${stat.lacking} lacking ${statusFlag}\n`;
+      });
+
+      report += `\nRequired per subject: Term Exam, Budget of Work (BOW), Table of Specifications (TOS), and Daily Lesson Log (DLL).\n`;
+      report += `Please upload your lacking files at the BFRC Portal. Thank you! — BNHS ICT Coordinator`;
+
+      navigator.clipboard.writeText(report).then(() => {
+        const btn = document.getElementById("copyCalloutBtn");
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<span>Copied Call-Out Notice!</span>`;
+        btn.classList.replace("bg-rose-600", "bg-emerald-600");
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.replace("bg-emerald-600", "bg-rose-600");
+        }, 2500);
+      });
+    }
+
+    // ==================== FILTER & DOCUMENT GRID ====================
     function handleGradeFilterChange() {
       const grade = document.getElementById("filterGrade").value;
       const term = document.getElementById("filterTerm").value;
@@ -662,6 +939,8 @@
       document.getElementById("statExams").textContent = documents.filter(d => d.category === "Term Examination").length;
       document.getElementById("statBowTos").textContent = documents.filter(d => d.category.includes("BOW") || d.category.includes("TOS")).length;
       document.getElementById("statDll").textContent = documents.filter(d => d.category.includes("DLL")).length;
+
+      renderAnalyticsDashboard();
 
       const list = document.getElementById("documentList");
       if (filtered.length === 0) {
