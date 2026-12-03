@@ -1,518 +1,237 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BINOWANG NHS Faculty Resource Center (BFRC) | Centralizing Excellence in Teaching and Learning</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#071324',
-                            900: '#0B1D36',
-                            800: '#132D52',
-                            700: '#1D4276',
-                        },
-                        emerald: {
-                            500: '#10B981',
-                            600: '#059669',
-                            700: '#047857',
-                        },
-                        gold: {
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BINOWANG NHS Faculty Resource Center (BFRC)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass-nav { background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px); }
+    .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #065f46 100%); }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/20 text-white shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo -->
-                <div class="flex items-center gap-3 cursor-pointer min-w-0" onclick="resetAllFilters()">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-navy-800 border border-gold-400/50 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-                        <i class="fa-solid fa-school-flag text-gold-400 text-lg sm:text-xl"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-extrabold text-sm sm:text-lg lg:text-xl tracking-tight text-white truncate">BINOWANG NHS <span class="text-emerald-400">Faculty Resource Center</span></span>
-                            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gold-500/20 text-gold-400 border border-gold-400/30 shrink-0">
-                                BFRC • Grades 7–12
-                            </span>
-                        </div>
-                        <p class="text-[11px] sm:text-xs text-gold-400/90 font-medium truncate">Centralizing Excellence in Teaching and Learning</p>
-                    </div>
-                </div>
-
-                <!-- Right Actions -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <!-- GitHub Repo Sync Button -->
-                    <button onclick="openGithubModal()" id="github-status-btn" class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium transition-all active:scale-95">
-                        <i class="fa-brands fa-github text-base sm:text-lg"></i>
-                        <span class="hidden md:inline" id="github-btn-label">GitHub Sync</span>
-                        <span id="github-indicator" class="w-2 h-2 rounded-full bg-gold-400" title="Local Storage Mode (Click to configure GitHub)"></span>
-                    </button>
-
-                    <!-- Upload CTA -->
-                    <button onclick="openUploadModal()" class="flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-600/30 transition-all active:scale-95">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>Upload Resource</span>
-                    </button>
-                </div>
-            </div>
+  <!-- Top Navigation -->
+  <header class="glass-nav text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
+          B
         </div>
-    </header>
-
-    <!-- Institutional Hero Section -->
-    <section class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden border-b border-gold-500/20">
-        <!-- Decorative Background Elements -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
-            <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl"></div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+            BINOWANG NHS Faculty Resource Center <span class="text-amber-400">(BFRC)</span>
+          </h1>
+          <p class="text-[11px] text-slate-300 hidden sm:block">Centralizing Excellence in Teaching and Learning</p>
         </div>
+      </div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <!-- Left Content -->
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-gold-400 text-xs font-semibold tracking-wide">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Binowang National High School (BNHS) • Official Faculty Repository</span>
-                    </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openModal('githubModal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="hidden md:inline">GitHub Sync Setup</span>
+          <span class="md:hidden">GitHub</span>
+        </button>
+        <button onclick="openModal('uploadModal')" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+          <span>+ Upload Resource</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight">
-                        BINOWANG NHS <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-400">Faculty Resource Center</span>
-                    </h1>
-
-                    <p class="text-gold-400 font-display font-semibold text-base sm:text-lg tracking-wide">
-                        “Centralizing Excellence in Teaching and Learning”
-                    </p>
-
-                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                        The unified digital academic vault for BNHS educators. Upload, access, and share <strong class="text-white">Term 1, 2 &amp; 3 Examinations</strong>, <strong class="text-white">Budgets of Work (BOW)</strong>, <strong class="text-white">Tables of Specifications (TOS)</strong>, and <strong class="text-white">Daily Lesson Logs (DLL)</strong> across all Junior &amp; Senior High School subjects.
-                    </p>
-
-                    <!-- Prominent Hero Action Buttons -->
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button onclick="openUploadModal()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-600/30 flex items-center gap-2 transition-all active:scale-95">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span>Upload Resource</span>
-                        </button>
-                        <button onclick="scrollToRepository()" class="px-5 py-3 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition-all active:scale-95">
-                            <i class="fa-solid fa-folder-tree text-emerald-600"></i>
-                            <span>Browse Repository</span>
-                        </button>
-                        <button onclick="openGithubModal()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-400/40 text-gold-300 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95">
-                            <i class="fa-brands fa-github"></i>
-                            <span>GitHub Sync Setup</span>
-                        </button>
-                    </div>
-
-                    <!-- Quick Search Bar -->
-                    <div class="pt-1">
-                        <div class="relative flex items-center max-w-2xl bg-white rounded-2xl p-1.5 shadow-xl shadow-navy-950/40 border border-white/20">
-                            <div class="pl-3.5 pr-2 text-slate-400">
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                            </div>
-                            <input type="text" id="hero-search-input" onkeyup="handleSearchInput(this.value)" placeholder="Search BNHS exams, BOW, TOS, DLL, subjects, or faculty author..." class="w-full py-2.5 px-2 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent">
-                            <button onclick="scrollToRepository()" class="px-4 sm:px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm transition-colors shrink-0">
-                                Search
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Live Stats Cards -->
-                <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-3">
-                            <i class="fa-solid fa-folder-open text-lg"></i>
-                        </div>
-                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-white" id="stat-total-docs">0</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Total Documents</div>
-                    </div>
-
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
-                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-3">
-                            <i class="fa-solid fa-book-bookmark text-lg"></i>
-                        </div>
-                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-white" id="stat-total-subjects">34</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Subjects Covered</div>
-                    </div>
-
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
-                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center mb-3">
-                            <i class="fa-solid fa-calendar-check text-lg"></i>
-                        </div>
-                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">Terms 1–3</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Active Terms (G7–G12)</div>
-                    </div>
-
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
-                        <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-3">
-                            <i class="fa-brands fa-github text-lg"></i>
-                        </div>
-                        <div class="font-display font-extrabold text-lg sm:text-xl text-white truncate" id="stat-storage-mode">Local + Git</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-1">Repository Sync Status</div>
-                    </div>
-                </div>
-            </div>
+  <!-- Hero Banner -->
+  <section class="hero-gradient text-white py-10 sm:py-14 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold mb-4">
+          Grades 7–12 Official Academic Repository • Terms 1, 2 &amp; 3
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+          BINOWANG NHS Faculty Resource Center (BFRC)
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+          <strong>Centralizing Excellence in Teaching and Learning.</strong> Access, share, edit, and download standardized Term Examinations, Budgets of Work (BOW), Tables of Specifications (TOS), and Daily Lesson Logs (DLL) across Junior and Senior High School subjects.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#repository" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow transition">
+            Browse Document Bank
+          </a>
+          <button onclick="openModal('uploadModal')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+            Contribute Faculty File
+          </button>
         </div>
-    </section>
+      </div>
 
-    <!-- Main Repository Explorer -->
-    <main id="repository-section" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">Total Documents</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-white mt-0.5">0</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">Term Examinations</p>
+          <p id="statExams" class="text-2xl font-extrabold text-amber-300 mt-0.5">0</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">BOW &amp; TOS Files</p>
+          <p id="statBowTos" class="text-2xl font-extrabold text-emerald-300 mt-0.5">0</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">Daily Lesson Logs</p>
+          <p id="statDll" class="text-2xl font-extrabold text-sky-300 mt-0.5">0</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Category Quick Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 w-full lg:w-auto no-scrollbar" id="category-tabs">
-                <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-navy-900 text-white shadow-sm">
-                    <i class="fa-solid fa-layer-group mr-1.5"></i>All Documents
-                </button>
-                <button onclick="setCategoryFilter('Term Examination')" data-cat="Term Examination" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    <i class="fa-solid fa-file-signature mr-1.5 text-rose-500"></i>Term Examinations
-                </button>
-                <button onclick="setCategoryFilter('Budget of Work')" data-cat="Budget of Work" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    <i class="fa-solid fa-list-check mr-1.5 text-emerald-600"></i>Budget of Work (BOW)
-                </button>
-                <button onclick="setCategoryFilter('Table of Specifications')" data-cat="Table of Specifications" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    <i class="fa-solid fa-table-cells mr-1.5 text-amber-500"></i>Table of Specifications (TOS)
-                </button>
-                <button onclick="setCategoryFilter('Daily Lesson Log')" data-cat="Daily Lesson Log" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    <i class="fa-solid fa-chalkboard-user mr-1.5 text-sky-500"></i>Daily Lesson Logs (DLL)
-                </button>
-            </div>
-
-            <button onclick="resetAllFilters()" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-navy-900 flex items-center gap-1.5 transition-colors">
-                <i class="fa-solid fa-rotate-left"></i> Reset Filters
-            </button>
+  <!-- Main Repository Filter & Grid -->
+  <main id="repository" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    <!-- Filter Panel -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Grade Level</label>
+          <select id="filterGrade" onchange="handleGradeFilterChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <option value="ALL">All Grades (7–12)</option>
+            <option value="Grade 7">Grade 7 (JHS)</option>
+            <option value="Grade 8">Grade 8 (JHS)</option>
+            <option value="Grade 9">Grade 9 (JHS)</option>
+            <option value="Grade 10">Grade 10 (JHS)</option>
+            <option value="Grade 11">Grade 11 (SHS)</option>
+            <option value="Grade 12">Grade 12 (SHS)</option>
+          </select>
         </div>
 
-        <!-- Filter Control Bar (Grade, Term, Subject) -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-6 mb-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
-                <!-- Grade Level Selector -->
-                <div class="lg:col-span-3">
-                    <label for="filter-grade" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        <i class="fa-solid fa-school mr-1 text-emerald-600"></i> Grade Level
-                    </label>
-                    <select id="filter-grade" onchange="handleGradeChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all">
-                        <option value="ALL">All Grade Levels (7–12)</option>
-                        <optgroup label="Junior High School">
-                            <option value="Grade 7">Grade 7</option>
-                            <option value="Grade 8">Grade 8</option>
-                            <option value="Grade 9">Grade 9</option>
-                            <option value="Grade 10">Grade 10</option>
-                        </optgroup>
-                        <optgroup label="Senior High School">
-                            <option value="Grade 11">Grade 11</option>
-                            <option value="Grade 12">Grade 12</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <!-- Term Selector -->
-                <div class="lg:col-span-3">
-                    <label for="filter-term" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        <i class="fa-solid fa-calendar-days mr-1 text-emerald-600"></i> Academic Term
-                    </label>
-                    <select id="filter-term" onchange="handleTermChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all">
-                        <option value="ALL">All Terms (Term 1, 2 & 3)</option>
-                        <option value="Term 1">Term 1 (1st Quarter / Term)</option>
-                        <option value="Term 2">Term 2 (2nd Quarter / Term)</option>
-                        <option value="Term 3">Term 3 (3rd Quarter / Term)</option>
-                    </select>
-                </div>
-
-                <!-- Dynamic Subject Dropdown -->
-                <div class="lg:col-span-4">
-                    <label for="filter-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        <i class="fa-solid fa-book mr-1 text-emerald-600"></i> Subject Area
-                    </label>
-                    <select id="filter-subject" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all">
-                        <option value="ALL">All Subjects</option>
-                    </select>
-                </div>
-
-                <!-- Sort Order -->
-                <div class="lg:col-span-2">
-                    <label for="filter-sort" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        <i class="fa-solid fa-arrow-down-wide-short mr-1 text-emerald-600"></i> Sort By
-                    </label>
-                    <select id="filter-sort" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all">
-                        <option value="newest">Newest First</option>
-                        <option value="downloads">Most Downloaded</option>
-                        <option value="title">Title (A–Z)</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Dynamic Subject Pills Bar -->
-            <div id="subject-pills-wrapper" class="mt-4 pt-4 border-t border-slate-100">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold text-slate-500" id="subject-pills-caption">Showing Subjects for Selected Curriculum:</span>
-                    <span class="text-xs text-slate-400" id="filtered-count-label">0 documents found</span>
-                </div>
-                <div id="subject-pills" class="flex flex-wrap gap-1.5">
-                    <!-- Populated dynamically via JS -->
-                </div>
-            </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Academic Term</label>
+          <select id="filterTerm" onchange="handleGradeFilterChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <option value="ALL">All Terms (1, 2, 3)</option>
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
         </div>
 
-        <!-- Document Grid -->
-        <div id="documents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <!-- Document cards rendered here -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Subject</label>
+          <select id="filterSubject" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <option value="ALL">All Subjects</option>
+          </select>
         </div>
 
-        <!-- Empty State -->
-        <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center my-6">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                <i class="fa-solid fa-folder-open text-2xl"></i>
-            </div>
-            <h3 class="font-display font-bold text-lg text-slate-800">No matching documents found</h3>
-            <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-5">
-                There are currently no uploaded files matching your exact Grade, Term, and Subject filter combination. Be the first teacher to contribute!
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <button onclick="openUploadModalWithCurrentFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all">
-                    <i class="fa-solid fa-plus mr-1.5"></i>Upload for This Subject
-                </button>
-                <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all">
-                    Clear Filters
-                </button>
-            </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Document Category</label>
+          <select id="filterCategory" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <option value="ALL">All Categories</option>
+            <option value="Term Examination">Term Examination</option>
+            <option value="Budget of Work (BOW)">Budget of Work (BOW)</option>
+            <option value="Table of Specifications (TOS)">Table of Specifications (TOS)</option>
+            <option value="Daily Lesson Log (DLL)">Daily Lesson Log (DLL)</option>
+          </select>
         </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="bg-navy-950 text-slate-400 border-t border-gold-500/20 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-gold-400/30 text-gold-400 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-school-flag text-sm"></i>
-                </div>
-                <div>
-                    <span class="text-sm font-bold text-white block">BINOWANG NHS Faculty Resource Center (BFRC)</span>
-                    <span class="text-xs text-gold-400/90">Centralizing Excellence in Teaching and Learning</span>
-                </div>
-            </div>
-            <p class="text-xs text-center sm:text-right">
-                Official BNHS Curriculum &amp; Assessment Repository • GitHub Pages Ready • Grades 7–12
-            </p>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Search Keyword</label>
+          <input id="filterSearch" oninput="renderDocuments()" type="text" placeholder="Title, teacher, topic..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none" />
         </div>
-    </footer>
+      </div>
 
-    <!-- ===================================================================== -->
-    <!-- UPLOAD DOCUMENT MODAL                                                 -->
-    <!-- ===================================================================== -->
-    <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto animate-fade-in">
-            <!-- Header -->
-            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b border-gold-500/20">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-display font-bold text-lg">Upload to BFRC Document Bank</h2>
-                        <p class="text-xs text-slate-300">Share Examinations, BOW, TOS, or DLL with Binowang NHS Faculty</p>
-                    </div>
-                </div>
-                <button onclick="closeUploadModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Form -->
-            <form id="upload-form" onsubmit="handleDocumentUpload(event)" class="p-6 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Grade Level -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Grade Level *</label>
-                        <select id="up-grade" required onchange="updateUploadSubjects()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-                            <option value="Grade 7">Grade 7 (JHS)</option>
-                            <option value="Grade 8">Grade 8 (JHS)</option>
-                            <option value="Grade 9">Grade 9 (JHS)</option>
-                            <option value="Grade 10">Grade 10 (JHS)</option>
-                            <option value="Grade 11">Grade 11 (SHS)</option>
-                            <option value="Grade 12">Grade 12 (SHS)</option>
-                        </select>
-                    </div>
-
-                    <!-- Term -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Academic Term *</label>
-                        <select id="up-term" required onchange="updateUploadSubjects()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-                            <option value="Term 1">Term 1 (1st Term)</option>
-                            <option value="Term 2">Term 2 (2nd Term)</option>
-                            <option value="Term 3">Term 3 (3rd Term)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Subject (Dynamic) -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Subject *</label>
-                        <select id="up-subject" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-                            <!-- Populated dynamically -->
-                        </select>
-                    </div>
-
-                    <!-- Document Category -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Document Type *</label>
-                        <select id="up-category" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-                            <option value="Term Examination">Term Examination</option>
-                            <option value="Budget of Work">Budget of Work (BOW)</option>
-                            <option value="Table of Specifications">Table of Specifications (TOS)</option>
-                            <option value="Daily Lesson Log">Daily Lesson Log (DLL)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Document Title -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Document Title *</label>
-                        <input type="text" id="up-title" required placeholder="e.g., Term 1 Periodical Exam with Answer Key" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-                    </div>
-
-                    <!-- Teacher / Contributor Name -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Uploaded By (Teacher Name) *</label>
-                        <input type="text" id="up-author" required placeholder="e.g., Prof. Maria Clara Santos, LPT" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-                    </div>
-                </div>
-
-                <!-- Description / Notes -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Coverage / Competencies Notes</label>
-                    <textarea id="up-description" rows="2" placeholder="Briefly describe covered MELCs, quarter weeks, or exam format..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none"></textarea>
-                </div>
-
-                <!-- File Dropzone -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Attach Document File (PDF, DOCX, XLSX, PPTX, TXT) *</label>
-                    <div id="dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center bg-slate-50 transition-colors cursor-pointer">
-                        <input type="file" id="up-file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" onchange="handleFileSelected(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                        <div id="file-placeholder">
-                            <i class="fa-solid fa-file-arrow-up text-2xl text-emerald-600 mb-2"></i>
-                            <p class="text-sm font-medium text-slate-700">Click to select a file or drag &amp; drop here</p>
-                            <p class="text-xs text-slate-400 mt-1">Supports PDF, Word, Excel, PowerPoint (Max 4MB for instant sync)</p>
-                        </div>
-                        <div id="file-selected-info" class="hidden items-center justify-center gap-2 text-emerald-700 font-semibold text-sm">
-                            <i class="fa-solid fa-circle-check text-lg"></i>
-                            <span id="selected-filename">document.pdf</span>
-                            <span id="selected-filesize" class="text-xs text-slate-500 font-normal"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- GitHub Push Notice -->
-                <div id="upload-github-notice" class="rounded-xl bg-slate-100 p-3 flex items-center justify-between text-xs text-slate-600">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-brands fa-github text-base text-slate-800"></i>
-                        <span id="upload-target-text">Storage Target: <strong>Local Browser Repository</strong> (Connect GitHub in header to auto-push)</span>
-                    </div>
-                </div>
-
-                <!-- Actions -->
-                <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold">
-                        Cancel
-                    </button>
-                    <button type="submit" id="up-submit-btn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-lg shadow-emerald-600/20 flex items-center gap-2">
-                        <i class="fa-solid fa-upload"></i>
-                        <span>Publish to Document Bank</span>
-                    </button>
-                </div>
-            </form>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-4 border-t border-slate-100">
+        <p id="syncStatus" class="text-xs font-medium text-slate-600">Loading repository status...</p>
+        <div class="flex items-center gap-4">
+          <button onclick="loadSharedManifest(true)" class="text-xs font-semibold text-emerald-700 hover:underline">Refresh from GitHub</button>
+          <button onclick="resetFilters()" class="text-xs font-semibold text-blue-700 hover:underline">Reset All Filters</button>
         </div>
+      </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- DOCUMENT PREVIEW MODAL                                                -->
-    <!-- ===================================================================== -->
-    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-3 min-w-0">
-                    <span id="prev-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-white shrink-0">TOS</span>
-                    <h3 id="prev-title" class="font-display font-bold text-base sm:text-lg truncate">Document Preview</h3>
-                </div>
-                <button onclick="closePreviewModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white shrink-0">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+    <!-- Document Grid -->
+    <div id="documentList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
 
-            <div class="p-6 space-y-4">
-                <!-- Metadata Bar -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
-                    <div>
-                        <span class="text-slate-400 block">Grade &amp; Term</span>
-                        <span id="prev-grade-term" class="font-bold text-slate-800">Grade 12 • Term 1</span>
-                    </div>
-                    <div>
-                        <span class="text-slate-400 block">Subject</span>
-                        <span id="prev-subject" class="font-bold text-slate-800">Practical Research 2</span>
-                    </div>
-                    <div>
-                        <span class="text-slate-400 block">Contributor</span>
-                        <span id="prev-author" class="font-bold text-slate-800">Teacher Name</span>
-                    </div>
-                    <div>
-                        <span class="text-slate-400 block">File Info</span>
-                        <span id="prev-fileinfo" class="font-bold text-slate-800">DOCX • 245 KB</span>
-                    </div>
-                </div>
-
-                <!-- Content Preview Window -->
-                <div id="prev-content-area" class="bg-slate-900 text-slate-100 rounded-xl p-5 font-mono text-xs sm:text-sm max-h-80 overflow-y-auto whitespace-pre-wrap leading-relaxed border border-slate-700">
-                    <!-- Rendered preview text or file summary -->
-                </div>
-
-                <div class="flex items-center justify-between pt-2">
-                    <span class="text-xs text-slate-500"><i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i>Ready for immediate classroom use &amp; offline editing</span>
-                    <div class="flex items-center gap-2.5">
-                        <button onclick="closePreviewModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold">
-                            Close
-                        </button>
-                        <button id="prev-download-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md flex items-center gap-2">
-                            <i class="fa-solid fa-download"></i>
-                            <span>Download File</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="font-semibold text-slate-200">BINOWANG NHS Faculty Resource Center (BFRC)</p>
+      <p>Centralizing Excellence in Teaching and Learning • Powered by GitHub Pages</p>
     </div>
+  </footer>
 
-   <!-- Edit Document Modal -->
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Upload Faculty Document</h3>
+        <button onclick="closeModal('uploadModal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="uploadForm" onsubmit="handleUpload(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Grade Level *</label>
+            <select id="upGrade" onchange="updateUploadSubjects()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+              <option value="Grade 11">Grade 11</option>
+              <option value="Grade 12">Grade 12</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Term *</label>
+            <select id="upTerm" onchange="updateUploadSubjects()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <option value="Term 1">Term 1</option>
+              <option value="Term 2">Term 2</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Subject *</label>
+          <select id="upSubject" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Document Category *</label>
+          <select id="upCategory" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <option value="Term Examination">Term Examination</option>
+            <option value="Budget of Work (BOW)">Budget of Work (BOW)</option>
+            <option value="Table of Specifications (TOS)">Table of Specifications (TOS)</option>
+            <option value="Daily Lesson Log (DLL)">Daily Lesson Log (DLL)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Document Title *</label>
+          <input id="upTitle" type="text" required placeholder="e.g., Grade 10 Science Term 1 Examination & Answer Key" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Uploaded By (Teacher Name) *</label>
+          <input id="upAuthor" type="text" required placeholder="e.g., Juan Dela Cruz, T-III" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Select File (.pdf, .docx, .xlsx, .pptx, .txt) — Max 25MB *</label>
+          <input id="upFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('uploadModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Cancel</button>
+          <button id="uploadSubmitBtn" type="submit" class="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow">Publish Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Document Modal -->
   <div id="editModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
@@ -572,1073 +291,505 @@
 
         <div class="pt-3 flex justify-end gap-2">
           <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow">Save Changes</button>
+          <button id="editSubmitBtn" type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow">Save Changes</button>
         </div>
       </form>
     </div>
   </div>
-    <div id="github-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b border-gold-500/20">
-                <div class="flex items-center gap-3">
-                    <i class="fa-brands fa-github text-2xl text-gold-400"></i>
-                    <div>
-                        <h2 class="font-display font-bold text-lg">BFRC GitHub Repository &amp; Pages Setup</h2>
-                        <p class="text-xs text-slate-300">Host Binowang NHS Faculty Resource Center on GitHub Pages &amp; sync uploads</p>
-                    </div>
-                </div>
-                <button onclick="closeGithubModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
 
-            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-                <!-- Quick Deployment Guide -->
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-900 space-y-1.5">
-                    <div class="font-bold text-sm flex items-center gap-1.5 text-emerald-800">
-                        <i class="fa-solid fa-rocket"></i> How to Deploy BFRC on GitHub Pages:
-                    </div>
-                    <ol class="list-decimal list-inside space-y-1 text-emerald-800/90">
-                        <li>Create a GitHub repository for Binowang NHS (e.g., <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200">binowang-nhs-bfrc</code>).</li>
-                        <li>Upload this single <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200">index.html</code> file to the root of your repository.</li>
-                        <li>Go to <strong>Settings → Pages</strong>, select <strong>Deploy from a branch (main)</strong>, and click <strong>Save</strong>.</li>
-                        <li>Configure your repository details below to commit uploaded teacher files directly into <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200">/documents/</code> via the GitHub Contents API, or export <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200">manifest.json</code> for static hosting.</li>
-                    </ol>
-                </div>
-
-                <!-- GitHub API Configuration Form -->
-                <form onsubmit="saveGithubConfig(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Username / Organization</label>
-                            <input type="text" id="gh-owner" placeholder="e.g., binowang-nhs-it" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Repository Name</label>
-                            <input type="text" id="gh-repo" placeholder="e.g., binowang-nhs-bfrc" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Branch Name</label>
-                            <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Personal Access Token (PAT)</label>
-                            <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="syncFromGithubRepo()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-arrows-rotate"></i> Check Repo
-                            </button>
-                            <button type="button" onclick="exportManifestJson()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-code"></i> Export manifest.json
-                            </button>
-                            <button type="button" onclick="disconnectGithub()" class="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-semibold">
-                                Disconnect
-                            </button>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="closeGithubModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">
-                                Close
-                            </button>
-                            <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold shadow-md">
-                                Save &amp; Connect GitHub
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
+  <!-- GitHub Config Modal -->
+  <div id="githubModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">BFRC GitHub Repository Sync</h3>
+        <button onclick="closeModal('githubModal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+        When configured, uploading, editing, or deleting documents automatically commits the file into <code class="bg-slate-100 px-1 rounded">documents/</code> and updates <code class="bg-slate-100 px-1 rounded">manifest.json</code> so all Binowang NHS teachers see changes immediately.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">GitHub Username</label>
+          <input id="ghOwner" type="text" placeholder="e.g., binowang-nhs" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Repository Name</label>
+            <input id="ghRepo" type="text" placeholder="bnhs-faculty-resource-center" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Branch</label>
+            <input id="ghBranch" type="text" value="main" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Fine-Grained Personal Access Token (Contents: Read &amp; Write)</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <div class="mt-5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="exportManifest()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+          Export manifest.json
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeModal('githubModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Close</button>
+          <button onclick="saveGithubConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Save Configuration</button>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- ===================================================================== -->
-    <!-- APPLICATION LOGIC & CURRICULUM DATA ARCHITECTURE                      -->
-    <!-- ===================================================================== -->
-    <script>
-        /**
-         * Complete K-12 Subject Matrix (Grades 7–10 JHS, Grade 11 SHS, Grade 12 Term-Specific SHS)
-         */
-        const CURRICULUM_SUBJECTS = {
-            JHS: [
-                "English",
-                "Math",
-                "Science",
-                "Filipino",
-                "Araling Panlipunan",
-                "Technology and Livelihood Education",
-                "Values Education",
-                "Music & Arts",
-                "Physical Education & Health"
-            ],
-            "Grade 11": [
-                "General Mathematics",
-                "General Science",
-                "Life and Career Skills",
-                "Mabisang Komunikasyon",
-                "Pag-aaral ng Kasaysayan at Lipunang Pilipino",
-                "Philippine Politics and Governance",
-                "Citizenship and Civic Engagement",
-                "Introduction to the Philosophy of Human Person"
-            ],
-            "Grade 12": {
-                "Term 1": [
-                    "Core Contemporary",
-                    "Core Introduction to Philosophy",
-                    "Core Physical Education",
-                    "Practical Research 2",
-                    "Specialized Politics and Governance",
-                    "Specialized Elective 1",
-                    "Homeroom Guidance Program"
-                ],
-                "Term 2": [
-                    "Core Personal Development",
-                    "Core Understanding Culture Society and Politics",
-                    "Core Physical Education",
-                    "Applied Inquiries, Investigation and Emersion",
-                    "Specialized Applied Economics",
-                    "Specialized Organizational Management",
-                    "Homeroom Guidance Program"
-                ],
-                "Term 3": [
-                    "Applied Entrepreneurship",
-                    "Applied Pagsulat sa Filipino",
-                    "Specialized DRRR",
-                    "Specialized Elective 2",
-                    "Specialized Work Emersion",
-                    "Homeroom Guidance Program"
-                ]
-            }
+  <script>
+    const CURRICULUM = {
+      JHS: [
+        "English", "Math", "Science", "Filipino", "Araling Panlipunan",
+        "Technology and Livelihood Education", "Values Education",
+        "Music & Arts", "Physical Education & Health"
+      ],
+      G11: [
+        "General Mathematics", "General Science", "Life and Career Skills",
+        "Mabisang Komunikasyon", "Pag-aaral ng Kasaysayan at Lipunang Pilipino",
+        "Philippine Politics and Governance", "Citizenship and Civic Engagement",
+        "Introduction to the Philosophy of Human Person"
+      ],
+      G12: {
+        "Term 1": [
+          "Core Contemporary", "Core Introduction to Philosophy",
+          "Core Physical Education", "Practical Research 2",
+          "Specialized Politics and Governance", "Specialized Elective 1",
+          "Homeroom Guidance Program"
+        ],
+        "Term 2": [
+          "Core Personal Development",
+          "Core Understanding Culture Society and Politics",
+          "Core Physical Education",
+          "Applied Inquiries, Investigation and Emersion",
+          "Specialized Applied Economics",
+          "Specialized Organizational Management",
+          "Homeroom Guidance Program"
+        ],
+        "Term 3": [
+          "Applied Entrepreneurship", "Applied Pagsulat sa Filipino",
+          "Specialized DRRR", "Specialized Elective 2",
+          "Specialized Work Emersion", "Homeroom Guidance Program"
+        ]
+      }
+    };
+
+    const SAMPLE_DOCS = [
+      {
+        id: "seed-1",
+        grade: "Grade 7",
+        term: "Term 1",
+        subject: "Science",
+        category: "Table of Specifications (TOS)",
+        title: "Grade 7 Science Term 1 TOS & Competency Matrix",
+        author: "BFRC Academic Committee",
+        date: "2026-08-10",
+        fileName: "G7_Science_Term1_TOS.txt",
+        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 7 Science - Term 1 Table of Specifications\n1. Scientific Investigation - 25%\n2. Pure Substances and Mixtures - 35%\n3. Solutions and Concentrations - 40%")
+      },
+      {
+        id: "seed-2",
+        grade: "Grade 11",
+        term: "Term 1",
+        subject: "General Mathematics",
+        category: "Budget of Work (BOW)",
+        title: "SHS General Mathematics Term 1 Budget of Work",
+        author: "SHS Mathematics Department",
+        date: "2026-08-12",
+        fileName: "G11_GenMath_Term1_BOW.txt",
+        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 11 General Mathematics - Term 1 Budget of Work\nWeek 1-2: Functions and Their Graphs\nWeek 3-4: Rational Functions\nWeek 5-6: Inverse, Exponential, and Logarithmic Functions")
+      },
+      {
+        id: "seed-3",
+        grade: "Grade 12",
+        term: "Term 3",
+        subject: "Specialized Work Emersion",
+        category: "Daily Lesson Log (DLL)",
+        title: "Grade 12 Work Emersion Pre-Deployment Orientation DLL",
+        author: "SHS TVL / Academic Coordinator",
+        date: "2026-09-01",
+        fileName: "G12_WorkEmersion_Term3_DLL.txt",
+        contentBase64: btoa("BINOWANG NHS FACULTY RESOURCE CENTER (BFRC)\nGrade 12 Specialized Work Emersion - Term 3 DLL\nObjectives: Workplace Ethics, Safety Standards, Portfolio Documentation.")
+      }
+    ];
+
+    let documents = JSON.parse(localStorage.getItem("bfrc_documents") || "null") || SAMPLE_DOCS;
+
+    function getSubjectsFor(grade, term) {
+      if (["Grade 7", "Grade 8", "Grade 9", "Grade 10"].includes(grade)) return CURRICULUM.JHS;
+      if (grade === "Grade 11") return CURRICULUM.G11;
+      if (grade === "Grade 12") {
+        if (term && CURRICULUM.G12[term]) return CURRICULUM.G12[term];
+        return [...new Set([...CURRICULUM.G12["Term 1"], ...CURRICULUM.G12["Term 2"], ...CURRICULUM.G12["Term 3"]])];
+      }
+      return [...new Set([
+        ...CURRICULUM.JHS, ...CURRICULUM.G11,
+        ...CURRICULUM.G12["Term 1"], ...CURRICULUM.G12["Term 2"], ...CURRICULUM.G12["Term 3"]
+      ])];
+    }
+
+    function handleGradeFilterChange() {
+      const grade = document.getElementById("filterGrade").value;
+      const term = document.getElementById("filterTerm").value;
+      const subjectSelect = document.getElementById("filterSubject");
+      const subjects = getSubjectsFor(grade, term);
+      subjectSelect.innerHTML = `<option value="ALL">All Subjects (${subjects.length})</option>` +
+        subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+      renderDocuments();
+    }
+
+    function updateUploadSubjects() {
+      const grade = document.getElementById("upGrade").value;
+      const term = document.getElementById("upTerm").value;
+      const subjects = getSubjectsFor(grade, term);
+      document.getElementById("upSubject").innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+    }
+
+    function updateEditSubjects(selectedSubject = null) {
+      const grade = document.getElementById("editGrade").value;
+      const term = document.getElementById("editTerm").value;
+      const subjects = getSubjectsFor(grade, term);
+      const select = document.getElementById("editSubject");
+      select.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+      if (selectedSubject && subjects.includes(selectedSubject)) {
+        select.value = selectedSubject;
+      }
+    }
+
+    function renderDocuments() {
+      const grade = document.getElementById("filterGrade").value;
+      const term = document.getElementById("filterTerm").value;
+      const subject = document.getElementById("filterSubject").value;
+      const category = document.getElementById("filterCategory").value;
+      const query = document.getElementById("filterSearch").value.toLowerCase().trim();
+
+      const filtered = documents.filter(doc => {
+        if (grade !== "ALL" && doc.grade !== grade) return false;
+        if (term !== "ALL" && doc.term !== term) return false;
+        if (subject !== "ALL" && doc.subject !== subject) return false;
+        if (category !== "ALL" && doc.category !== category) return false;
+        if (query && !(`${doc.title} ${doc.subject} ${doc.author} ${doc.category}`.toLowerCase().includes(query))) return false;
+        return true;
+      });
+
+      document.getElementById("statTotal").textContent = documents.length;
+      document.getElementById("statExams").textContent = documents.filter(d => d.category === "Term Examination").length;
+      document.getElementById("statBowTos").textContent = documents.filter(d => d.category.includes("BOW") || d.category.includes("TOS")).length;
+      document.getElementById("statDll").textContent = documents.filter(d => d.category.includes("DLL")).length;
+
+      const list = document.getElementById("documentList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">No faculty documents match your selected filters. Click <strong>+ Upload Resource</strong> to add one.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(doc => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800">${doc.grade}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800">${doc.term}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800">${doc.category}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base leading-snug mb-1">${doc.title}</h4>
+            <p class="text-xs font-semibold text-blue-700 mb-3">${doc.subject}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="text-[11px] text-slate-500 truncate">
+              <p class="font-semibold text-slate-700 truncate">${doc.author}</p>
+              <p>${doc.date}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openEditModal('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                Edit
+              </button>
+              <button onclick="deleteDoc('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                Delete
+              </button>
+              <button onclick="downloadDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition">
+                Download
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function handleUpload(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("upFile");
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      if (file.size > 25 * 1024 * 1024) {
+        alert("File exceeds the 25 MB GitHub API limit. Please compress the file and try again.");
+        return;
+      }
+
+      const btn = document.getElementById("uploadSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading & Syncing...";
+
+      const reader = new FileReader();
+      reader.onload = async function () {
+        const base64Data = reader.result.split(",")[1];
+        const newDoc = {
+          id: "doc-" + Date.now(),
+          grade: document.getElementById("upGrade").value,
+          term: document.getElementById("upTerm").value,
+          subject: document.getElementById("upSubject").value,
+          category: document.getElementById("upCategory").value,
+          title: document.getElementById("upTitle").value.trim(),
+          author: document.getElementById("upAuthor").value.trim(),
+          date: new Date().toISOString().split("T")[0],
+          fileName: file.name,
+          contentBase64: base64Data
         };
 
-        // Flatten all unique Grade 12 subjects when "ALL" terms is chosen
-        const ALL_GRADE_12_SUBJECTS = Array.from(new Set([
-            ...CURRICULUM_SUBJECTS["Grade 12"]["Term 1"],
-            ...CURRICULUM_SUBJECTS["Grade 12"]["Term 2"],
-            ...CURRICULUM_SUBJECTS["Grade 12"]["Term 3"]
-        ]));
+        documents.unshift(newDoc);
+        localStorage.setItem("bfrc_documents", JSON.stringify(documents));
 
-        // Flatten all subjects across all grades
-        const ALL_CURRICULUM_SUBJECTS = Array.from(new Set([
-            ...CURRICULUM_SUBJECTS.JHS,
-            ...CURRICULUM_SUBJECTS["Grade 11"],
-            ...ALL_GRADE_12_SUBJECTS
-        ]));
+        await syncFileToGitHub(newDoc);
+        await syncManifestToGitHub(`Add ${newDoc.title}`);
 
-        /**
-         * Pre-populated Authentic Teacher Documents across Grades 7-12, Terms 1-3, and all 4 categories
-         */
-        const SEED_DOCUMENTS = [
-            {
-                id: "doc-101",
-                grade: "Grade 7",
-                term: "Term 1",
-                subject: "Science",
-                category: "Term Examination",
-                title: "Grade 7 Science Term 1 Periodical Examination (Scientific Investigation & Matter)",
-                author: "Mr. Rafael Mendoza, LPT (BNHS Science Dept.)",
-                description: "50-item multiple-choice periodical exam covering Scientific Ways of Acquiring Knowledge, Diversity of Materials, and Solutions.",
-                fileName: "BNHS_G7_Science_Term1_Periodical_Exam.txt",
-                fileType: "TXT",
-                fileSize: "18 KB",
-                downloads: 142,
-                date: "2026-08-14",
-                sampleContent: `REPUBLIC OF THE PHILIPPINES\nDEPARTMENT OF EDUCATION\nBINOWANG NATIONAL HIGH SCHOOL (BNHS)\nGRADE 7 SCIENCE — TERM 1 PERIODICAL EXAMINATION\n\nName: ____________________________________  Grade & Section: _______________\nTeacher: Mr. Rafael Mendoza, LPT             Score: ________ / 50\n\nPART I. MULTIPLE CHOICE. Encircle the letter of the best answer.\n\n1. Which step in the scientific method involves formulating a testable educated guess?\n   A. Observation\n   B. Hypothesis\n   C. Conclusion\n   D. Data Analysis\n\n2. A student dissolves 15g of salt in 100mL of water until no more salt dissolves at room temperature. What type of solution is formed?\n   A. Unsaturated solution\n   B. Saturated solution\n   C. Supersaturated solution\n   D. Diluted suspension\n\n3. Which of the following elements is classified as a metalloid?\n   A. Silicon (Si)\n   B. Sodium (Na)\n   C. Chlorine (Cl)\n   D. Helium (He)\n\n[... Complete 50-item test questionnaire & Answer Key included in full file ...]`
-            },
-            {
-                id: "doc-102",
-                grade: "Grade 8",
-                term: "Term 2",
-                subject: "Math",
-                category: "Budget of Work",
-                title: "Grade 8 Mathematics Term 2 Budget of Work (Linear Inequalities & Functions)",
-                author: "Ms. Clarissa Mae Reyes, LPT",
-                description: "10-week aligned Budget of Work mapping MELCs, target days, cognitive levels, and formative assessment checkpoints.",
-                fileName: "G8_Math_Term2_Budget_of_Work.txt",
-                fileType: "TXT",
-                fileSize: "24 KB",
-                downloads: 98,
-                date: "2026-09-02",
-                sampleContent: `BUDGET OF WORK (BOW) — GRADE 8 MATHEMATICS (TERM 2)\nPrepared by: Ms. Clarissa Mae Reyes, LPT\n\nWEEK 1–2: Linear Inequalities in Two Variables\n- Illustrates linear inequalities in two variables (M8AL-IIa-1) [2 Days]\n- Differentiates linear inequalities in two variables from linear equations (M8AL-IIa-2) [2 Days]\n- Graphs linear inequalities in two variables (M8AL-IIa-3) [3 Days]\n- Solves problems involving systems of linear inequalities (M8AL-IIb-2) [3 Days]\n\nWEEK 3–5: Relations and Functions\n- Illustrates a relation and a function (M8AL-IIc-1) [2 Days]\n- Verifies if a given relation is a function (M8AL-IIc-2) [2 Days]\n- Determines dependent and independent variables (M8AL-IIc-3) [2 Days]\n- Finds the domain and range of a function (M8AL-IId-1) [4 Days]`
-            },
-            {
-                id: "doc-103",
-                grade: "Grade 9",
-                term: "Term 3",
-                subject: "English",
-                category: "Table of Specifications",
-                title: "Grade 9 English Term 3 Table of Specifications (TOS) — Bloom's Taxonomy Aligned",
-                author: "Mrs. Josephine Bautista, MAEd",
-                description: "Detailed 60-item TOS distributing Remembering, Understanding, Applying, Analyzing, Evaluating, and Creating items.",
-                fileName: "G9_English_Term3_TOS.txt",
-                fileType: "TXT",
-                fileSize: "15 KB",
-                downloads: 117,
-                date: "2026-10-10",
-                sampleContent: `TABLE OF SPECIFICATIONS (TOS) — GRADE 9 ENGLISH (TERM 3)\nTotal Items: 60 | Total Instructional Days: 40\n\nCOMPETENCY 1: Differentiate biases from prejudices (EN9LC-IVf-13.3)\n- Days Taught: 10 (25%) | Items: 15 (Items 1–15)\n- Remembering: 3 | Understanding: 4 | Applying: 4 | Analyzing: 4\n\nCOMPETENCY 2: Determine the relevance and truthfulness of ideas presented (EN9VC-IVa-10)\n- Days Taught: 15 (37.5%) | Items: 22 (Items 16–37)\n- Remembering: 4 | Understanding: 6 | Applying: 6 | Evaluating: 6\n\nCOMPETENCY 3: Judge the validity of the evidence listened to (EN9LC-IVh-2.15)\n- Days Taught: 15 (37.5%) | Items: 23 (Items 38–60)\n- Understanding: 5 | Applying: 6 | Analyzing: 6 | Creating: 6`
-            },
-            {
-                id: "doc-104",
-                grade: "Grade 10",
-                term: "Term 1",
-                subject: "Araling Panlipunan",
-                category: "Daily Lesson Log",
-                title: "Grade 10 Araling Panlipunan Term 1 DLL (Kontemporaryong Isyu at Kalamidad)",
-                author: "Mr. Lorenzo D. Villanueva",
-                description: "5-day Daily Lesson Log covering Disaster Risk Reduction, Community-Based DRRM Plan, and Climate Change adaptation.",
-                fileName: "G10_AP_Term1_Daily_Lesson_Log.txt",
-                fileType: "TXT",
-                fileSize: "21 KB",
-                downloads: 164,
-                date: "2026-08-21",
-                sampleContent: `DAILY LESSON LOG (DLL) — ARALING PANLIPUNAN 10 (TERM 1)\nGuro: Mr. Lorenzo D. Villanueva | Linggo: Week 4\n\nI. LAYUNIN\nA. Pamantayang Pangnilalaman: Ang mag-aaral ay may pag-unawa sa mga sanhi at implikasyon ng mga hamong pangkapaligiran.\nB. Pamantayan sa Pagganap: Nakabubuo ng angkop na plano sa pagtugon sa hamong pangkapaligiran tungo sa pagpapabuti ng pamumuhay.\nC. Kasanayan sa Pagkatuto: Nasusuri ang kahalagahan ng kahandaan, disiplina at kooperasyon sa pagtugon ng mga hamong pangkapaligiran.\n\nII. NILALAMAN: Community-Based Disaster Risk Reduction Management (CBDRRM)\nIII. PAMAMARAAN (Lunes hanggang Biyernes):\n- Balik-Aral, Paghahabi ng Layunin, Pangkatang Gawain (Hazard Mapping), Paglalapat, at Pagtataya.`
-            },
-            {
-                id: "doc-105",
-                grade: "Grade 11",
-                term: "Term 1",
-                subject: "General Mathematics",
-                category: "Term Examination",
-                title: "Grade 11 General Mathematics Term 1 Final Exam (Functions & Rational Equations)",
-                author: "Engr. Paolo Cruz, LPT",
-                description: "Comprehensive SHS Term 1 assessment covering Piecewise Functions, Rational Functions, Inverse Functions, and Exponential Equations.",
-                fileName: "G11_GenMath_Term1_Exam.txt",
-                fileType: "TXT",
-                fileSize: "29 KB",
-                downloads: 205,
-                date: "2026-08-29",
-                sampleContent: `SENIOR HIGH SCHOOL — GRADE 11 GENERAL MATHEMATICS\nTERM 1 SUMMATIVE EXAMINATION\n\n1. Evaluate f(x) = 3x^2 - 5x + 2 when x = -2.\n   A. 24    B. 4    C. -20    D. 16\n\n2. Find the domain of the rational function f(x) = (2x + 1) / (x - 4).\n   A. {x ∈ R | x ≠ -4}\n   B. {x ∈ R | x ≠ 4}\n   C. {x ∈ R | x ≠ -1/2}\n   D. All real numbers\n\n3. Determine the inverse of the one-to-one function f(x) = 2x - 7.\n   A. f^-1(x) = (x + 7)/2\n   B. f^-1(x) = (x - 7)/2\n   C. f^-1(x) = 2x + 7\n   D. f^-1(x) = 7 - 2x`
-            },
-            {
-                id: "doc-106",
-                grade: "Grade 11",
-                term: "Term 2",
-                subject: "Mabisang Komunikasyon",
-                category: "Daily Lesson Log",
-                title: "Grade 11 Mabisang Komunikasyon Term 2 DLL (Kakayahang Pragmatiko at Diskorsal)",
-                author: "Bb. Angela Marie Torres",
-                description: "Detailed Senior High School Filipino communication lesson plan with communicative tasks and rubrics.",
-                fileName: "G11_Mabisang_Komunikasyon_Term2_DLL.txt",
-                fileType: "TXT",
-                fileSize: "19 KB",
-                downloads: 89,
-                date: "2026-09-18",
-                sampleContent: `DAILY LESSON LOG — MABISANG KOMUNIKASYON (GRADE 11, TERM 2)\nGuro: Bb. Angela Marie Torres\n\nPaksa: Kakayahang Sosyolingguwistiko, Pragmatiko, at Diskorsal\nLayunin: Natutukoy ang mga angkop na salita at paraan ng paggamit nito sa iba't ibang konteksto ng komunikasyon.\n\nGawain sa Pagkatuto:\n1. Pagsusuri ng mga sitwasyong pangkomunikasyon (SPEAKING Model ni Dell Hymes)\n2. Role-play ng pormal at di-pormal na talakayan\n3. Maikling pagsusulit at pagtataya gamit ang rubrik.`
-            },
-            {
-                id: "doc-107",
-                grade: "Grade 12",
-                term: "Term 1",
-                subject: "Practical Research 2",
-                category: "Budget of Work",
-                title: "Grade 12 Practical Research 2 (Quantitative Research) Term 1 Budget of Work",
-                author: "Dr. Rowena S. Alonzo",
-                description: "Complete Term 1 pacing guide from Nature of Inquiry & Quantitative Research Designs to Statement of the Problem & RRL.",
-                fileName: "G12_Practical_Research_2_Term1_BOW.txt",
-                fileType: "TXT",
-                fileSize: "26 KB",
-                downloads: 231,
-                date: "2026-08-12",
-                sampleContent: `GRADE 12 BUDGET OF WORK — PRACTICAL RESEARCH 2 (TERM 1)\nPrepared by: Dr. Rowena S. Alonzo\n\nUNIT I: Nature of Inquiry and Research (Weeks 1–3)\n- Describes characteristics, strengths, weaknesses, and kinds of quantitative research\n- Illustrates the importance of quantitative research across fields\n- Differentiates kinds of variables and their uses\n\nUNIT II: Identifying the Inquiry and Stating the Problem (Weeks 4–7)\n- Designs a research useful in daily life\n- Writes a research title & background of research\n- States research questions, scope and delimitation, and conceptual framework`
-            },
-            {
-                id: "doc-108",
-                grade: "Grade 12",
-                term: "Term 2",
-                subject: "Specialized Applied Economics",
-                category: "Table of Specifications",
-                title: "Grade 12 Specialized Applied Economics Term 2 Table of Specifications (TOS)",
-                author: "Mr. Kenneth Jude Navarro, CPA, LPT",
-                description: "50-item TOS covering Supply & Demand Elasticity, Market Structures, and Industry/Environmental Analysis (SWOT & Porter's 5 Forces).",
-                fileName: "G12_Applied_Economics_Term2_TOS.txt",
-                fileType: "TXT",
-                fileSize: "17 KB",
-                downloads: 112,
-                date: "2026-09-25",
-                sampleContent: `TABLE OF SPECIFICATIONS — GRADE 12 SPECIALIZED APPLIED ECONOMICS (TERM 2)\n\nTopic 1: Law of Supply and Demand & Price Elasticity (15 Items)\nTopic 2: Market Structures — Perfect Competition, Monopoly, Oligopoly (15 Items)\nTopic 3: Industry & Environmental Analysis: SWOT and Porter's Five Forces (20 Items)\n\nCognitive Distribution:\n- Lower Order Thinking Skills (Remembering & Understanding): 40% (20 items)\n- Middle Order Thinking Skills (Applying & Analyzing): 40% (20 items)\n- Higher Order Thinking Skills (Evaluating & Creating): 20% (10 items)`
-            },
-            {
-                id: "doc-109",
-                grade: "Grade 12",
-                term: "Term 3",
-                subject: "Specialized DRRR",
-                category: "Term Examination",
-                title: "Grade 12 Specialized DRRR Term 3 Final Examination (Hydrometeorological & Fire Hazards)",
-                author: "Ms. Camille Rose Lim, LPT",
-                description: "Term 3 culminating exam covering Hydrometeorological Hazards, Fire Triangle & Safety, and Disaster Preparedness.",
-                fileName: "G12_Specialized_DRRR_Term3_Exam.txt",
-                fileType: "TXT",
-                fileSize: "22 KB",
-                downloads: 178,
-                date: "2026-11-05",
-                sampleContent: `GRADE 12 SPECIALIZED DRRR — TERM 3 PERIODICAL EXAMINATION\nDisaster Readiness and Risk Reduction\n\n1. Which three elements compose the Fire Triangle?\n   A. Heat, Fuel, and Oxygen\n   B. Smoke, Heat, and Carbon Dioxide\n   C. Fuel, Nitrogen, and Spark\n   D. Oxygen, Water, and Heat\n\n2. What PAGASA rainfall warning indicates torrential rainfall of more than 30mm in 1 hour where serious flooding is expected?\n   A. Yellow Rainfall Advisory\n   B. Orange Rainfall Warning\n   C. Red Rainfall Warning\n   D. Signal No. 1`
-            },
-            {
-                id: "doc-110",
-                grade: "Grade 12",
-                term: "Term 3",
-                subject: "Applied Entrepreneurship",
-                category: "Daily Lesson Log",
-                title: "Grade 12 Applied Entrepreneurship Term 3 DLL (Business Plan Pitching & 7Ps Marketing Mix)",
-                author: "Mr. Gabriel Santos, MBA",
-                description: "Week 6 Daily Lesson Log guiding Grade 12 learners through Product Prototyping, Pricing Strategies, and Business Pitch Defense.",
-                fileName: "G12_Applied_Entrepreneurship_Term3_DLL.txt",
-                fileType: "TXT",
-                fileSize: "20 KB",
-                downloads: 134,
-                date: "2026-11-12",
-                sampleContent: `DAILY LESSON LOG — APPLIED ENTREPRENEURSHIP (GRADE 12, TERM 3)\nTopic: The 7Ps of Marketing Mix & Business Plan Implementation\n\nObjectives:\n1. Describe the Marketing Mix (7Ps) in relation to the business opportunity.\n2. Develop a brand name and product prototype.\n3. Present a 5-minute Business Model Canvas pitch.`
-            }
-        ];
+        btn.disabled = false;
+        btn.textContent = "Publish Document";
+        document.getElementById("uploadForm").reset();
+        updateUploadSubjects();
+        closeModal("uploadModal");
+        renderDocuments();
+      };
+      reader.readAsDataURL(file);
+    }
 
-        // Application State
-        let documentsList = [];
-        let activeCategory = "ALL";
-        let searchQuery = "";
-        let githubConfig = {
-            owner: "",
-            repo: "",
-            branch: "main",
-            token: ""
+    function openEditModal(id) {
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return;
+
+      document.getElementById("editDocId").value = doc.id;
+      document.getElementById("editGrade").value = doc.grade;
+      document.getElementById("editTerm").value = doc.term;
+      updateEditSubjects(doc.subject);
+      document.getElementById("editCategory").value = doc.category;
+      document.getElementById("editTitle").value = doc.title;
+      document.getElementById("editAuthor").value = doc.author;
+
+      openModal("editModal");
+    }
+
+    async function saveDocumentEdit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("editSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const id = document.getElementById("editDocId").value;
+      const index = documents.findIndex(d => d.id === id);
+      if (index !== -1) {
+        documents[index] = {
+          ...documents[index],
+          grade: document.getElementById("editGrade").value,
+          term: document.getElementById("editTerm").value,
+          subject: document.getElementById("editSubject").value,
+          category: document.getElementById("editCategory").value,
+          title: document.getElementById("editTitle").value.trim(),
+          author: document.getElementById("editAuthor").value.trim()
         };
+        localStorage.setItem("bfrc_documents", JSON.stringify(documents));
+        await syncManifestToGitHub(`Edit metadata: ${documents[index].title}`);
+      }
 
-        /**
-         * Initialize Application on Window Load
-         */
-        window.addEventListener("DOMContentLoaded", () => {
-            loadGithubConfig();
-            loadDocumentsFromStorage();
-            populateSubjectFilterDropdown();
-            updateUploadSubjects();
-            renderDocuments();
-            updateStats();
+      btn.disabled = false;
+      btn.textContent = "Save Changes";
+      closeModal("editModal");
+      renderDocuments();
+    }
+
+    async function deleteDoc(id) {
+      const target = documents.find(d => d.id === id);
+      if (!target) return;
+      if (!confirm(`Remove "${target.title}" from the BFRC portal?`)) return;
+
+      documents = documents.filter(d => d.id !== id);
+      localStorage.setItem("bfrc_documents", JSON.stringify(documents));
+      renderDocuments();
+
+      await syncManifestToGitHub(`Remove document: ${target.title}`);
+    }
+
+    function downloadDoc(id) {
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return;
+      if (doc.downloadUrl) {
+        window.open(doc.downloadUrl, "_blank");
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = "data:application/octet-stream;base64," + doc.contentBase64;
+      link.download = doc.fileName || "BFRC_Document";
+      link.click();
+    }
+
+    function saveGithubConfig() {
+      const cfg = {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        token: document.getElementById("ghToken").value.trim()
+      };
+      localStorage.setItem("bfrc_gh_cfg", JSON.stringify(cfg));
+      updateSyncStatusLabel();
+      closeModal("githubModal");
+    }
+
+    function loadGithubConfigIntoForm() {
+      const cfg = JSON.parse(localStorage.getItem("bfrc_gh_cfg") || "null");
+      if (!cfg) return;
+      document.getElementById("ghOwner").value = cfg.owner || "";
+      document.getElementById("ghRepo").value = cfg.repo || "";
+      document.getElementById("ghBranch").value = cfg.branch || "main";
+      document.getElementById("ghToken").value = cfg.token || "";
+    }
+
+    function updateSyncStatusLabel(extraNote = "") {
+      const cfg = JSON.parse(localStorage.getItem("bfrc_gh_cfg") || "null");
+      const base = (cfg && cfg.owner && cfg.repo)
+        ? `Connected to GitHub: ${cfg.owner}/${cfg.repo} (${cfg.branch})`
+        : "Storage Mode: Local + Shared GitHub Manifest";
+      document.getElementById("syncStatus").textContent = extraNote ? `${base} • ${extraNote}` : base;
+    }
+
+    async function syncFileToGitHub(doc) {
+      const cfg = JSON.parse(localStorage.getItem("bfrc_gh_cfg") || "null");
+      if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) return;
+
+      const folder = `documents/${doc.grade.toLowerCase().replace(/\s+/g, "-")}/${doc.term.toLowerCase().replace(/\s+/g, "-")}`;
+      const path = `${folder}/${Date.now()}_${doc.fileName.replace(/\s+/g, "_")}`;
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `BFRC Upload: ${doc.title} (${doc.grade} - ${doc.subject})`,
+            content: doc.contentBase64,
+            branch: cfg.branch
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          doc.downloadUrl = data.content.download_url;
+          doc.repoPath = path;
+          delete doc.contentBase64;
+          localStorage.setItem("bfrc_documents", JSON.stringify(documents));
+        }
+      } catch (err) {
+        console.error("GitHub file upload error:", err);
+      }
+    }
+
+    async function syncManifestToGitHub(commitNote = "Update BFRC manifest.json") {
+      const cfg = JSON.parse(localStorage.getItem("bfrc_gh_cfg") || "null");
+      if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) return;
+
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/manifest.json`;
+      try {
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${cfg.branch}`, {
+          headers: { "Authorization": `Bearer ${cfg.token}` }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const cleanManifest = documents.map(({ contentBase64, ...meta }) => meta);
+        const jsonString = JSON.stringify(cleanManifest, null, 2);
+        const encoded = btoa(unescape(encodeURIComponent(jsonString)));
+
+        const payload = {
+          message: `BFRC Sync: ${commitNote}`,
+          content: encoded,
+          branch: cfg.branch
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
         });
 
-        /**
-         * Load & Save Documents via LocalStorage (with Seed Data fallback)
-         */
-        function loadDocumentsFromStorage() {
-            try {
-                const saved = localStorage.getItem("bnhs_bfrc_documents_v1");
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        documentsList = parsed;
-                        return;
-                    }
-                }
-            } catch (e) {
-                console.warn("Storage read error, loading seed repository:", e);
-            }
-            documentsList = [...SEED_DOCUMENTS];
-            saveDocumentsToStorage();
+        if (putRes.ok) {
+          updateSyncStatusLabel("Synced to GitHub");
         }
+      } catch (err) {
+        console.error("GitHub manifest sync error:", err);
+      }
+    }
 
-        function saveDocumentsToStorage() {
-            try {
-                localStorage.setItem("bnhs_bfrc_documents_v1", JSON.stringify(documentsList));
-            } catch (e) {
-                showToast("Storage quota reached for large binary files. Consider connecting a GitHub Repository!", "warning");
-            }
-            updateStats();
-        }
-
-        /**
-         * Determine Applicable Subjects for a given Grade & Term
-         */
-        function getSubjectsForGradeAndTerm(grade, term) {
-            if (grade === "ALL") {
-                return ALL_CURRICULUM_SUBJECTS;
-            }
-            if (["Grade 7", "Grade 8", "Grade 9", "Grade 10"].includes(grade)) {
-                return CURRICULUM_SUBJECTS.JHS;
-            }
-            if (grade === "Grade 11") {
-                return CURRICULUM_SUBJECTS["Grade 11"];
-            }
-            if (grade === "Grade 12") {
-                if (term && term !== "ALL" && CURRICULUM_SUBJECTS["Grade 12"][term]) {
-                    return CURRICULUM_SUBJECTS["Grade 12"][term];
-                }
-                return ALL_GRADE_12_SUBJECTS;
-            }
-            return ALL_CURRICULUM_SUBJECTS;
-        }
-
-        /**
-         * Handle Grade / Term Filter Changes & Update Subject Dropdown + Quick Pills
-         */
-        function handleGradeChange() {
-            populateSubjectFilterDropdown();
+    async function loadSharedManifest(manualRefresh = false) {
+      try {
+        const res = await fetch(`./manifest.json?t=${Date.now()}`);
+        if (res.ok) {
+          const remoteDocs = await res.json();
+          if (Array.isArray(remoteDocs) && remoteDocs.length > 0) {
+            documents = remoteDocs;
+            localStorage.setItem("bfrc_documents", JSON.stringify(documents));
             renderDocuments();
+            updateSyncStatusLabel(manualRefresh ? "Refreshed from GitHub" : "Loaded shared manifest");
+            return;
+          }
         }
-
-        function handleTermChange() {
-            const grade = document.getElementById("filter-grade").value;
-            if (grade === "Grade 12" || grade === "ALL") {
-                populateSubjectFilterDropdown();
-            }
-            renderDocuments();
-        }
-
-        function populateSubjectFilterDropdown() {
-            const grade = document.getElementById("filter-grade").value;
-            const term = document.getElementById("filter-term").value;
-            const subjectSelect = document.getElementById("filter-subject");
-            const currentSubject = subjectSelect.value;
-
-            const subjects = getSubjectsForGradeAndTerm(grade, term);
-
-            subjectSelect.innerHTML = `<option value="ALL">All Subjects (${subjects.length})</option>`;
-            subjects.forEach(subj => {
-                const opt = document.createElement("option");
-                opt.value = subj;
-                opt.textContent = subj;
-                subjectSelect.appendChild(opt);
-            });
-
-            if (subjects.includes(currentSubject)) {
-                subjectSelect.value = currentSubject;
-            } else {
-                subjectSelect.value = "ALL";
-            }
-
-            renderSubjectPills(subjects, grade, term);
-        }
-
-        function renderSubjectPills(subjects, grade, term) {
-            const pillsContainer = document.getElementById("subject-pills");
-            const caption = document.getElementById("subject-pills-caption");
-            const selectedSubject = document.getElementById("filter-subject").value;
-
-            if (grade === "ALL") {
-                caption.textContent = "Quick Subject Filter (All Grades 7–12):";
-            } else if (grade === "Grade 12" && term !== "ALL") {
-                caption.textContent = `Grade 12 — ${term} Prescribed Subjects:`;
-            } else {
-                caption.textContent = `${grade} Prescribed Subjects:`;
-            }
-
-            pillsContainer.innerHTML = "";
-
-            // "All" pill
-            const allBtn = document.createElement("button");
-            allBtn.type = "button";
-            allBtn.textContent = "All";
-            allBtn.className = selectedSubject === "ALL"
-                ? "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition-all"
-                : "px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
-            allBtn.onclick = () => {
-                document.getElementById("filter-subject").value = "ALL";
-                renderSubjectPills(subjects, grade, term);
-                renderDocuments();
-            };
-            pillsContainer.appendChild(allBtn);
-
-            subjects.forEach(subj => {
-                const isSelected = selectedSubject === subj;
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.textContent = subj;
-                btn.className = isSelected
-                    ? "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition-all"
-                    : "px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
-                btn.onclick = () => {
-                    document.getElementById("filter-subject").value = subj;
-                    renderSubjectPills(subjects, grade, term);
-                    renderDocuments();
-                };
-                pillsContainer.appendChild(btn);
-            });
-        }
-
-        /**
-         * Category Tab & Search Handlers
-         */
-        function setCategoryFilter(category) {
-            activeCategory = category;
-            document.querySelectorAll(".cat-tab").forEach(btn => {
-                if (btn.dataset.cat === category) {
-                    btn.className = "cat-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-navy-900 text-white shadow-sm";
-                } else {
-                    btn.className = "cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200";
-                }
-            });
-            renderDocuments();
-        }
-
-        function handleSearchInput(val) {
-            searchQuery = val.trim().toLowerCase();
-            renderDocuments();
-        }
-
-        function resetAllFilters() {
-            document.getElementById("filter-grade").value = "ALL";
-            document.getElementById("filter-term").value = "ALL";
-            document.getElementById("filter-sort").value = "newest";
-            document.getElementById("hero-search-input").value = "";
-            searchQuery = "";
-            setCategoryFilter("ALL");
-            populateSubjectFilterDropdown();
-            renderDocuments();
-        }
-
-        function scrollToRepository() {
-            document.getElementById("repository-section").scrollIntoView({ behavior: "smooth" });
-        }
-
-        /**
-         * Render Filtered & Sorted Document Cards
-         */
-        function renderDocuments() {
-            const gradeFilter = document.getElementById("filter-grade").value;
-            const termFilter = document.getElementById("filter-term").value;
-            const subjectFilter = document.getElementById("filter-subject").value;
-            const sortFilter = document.getElementById("filter-sort").value;
-
-            let filtered = documentsList.filter(doc => {
-                if (activeCategory !== "ALL" && doc.category !== activeCategory) return false;
-                if (gradeFilter !== "ALL" && doc.grade !== gradeFilter) return false;
-                if (termFilter !== "ALL" && doc.term !== termFilter) return false;
-                if (subjectFilter !== "ALL" && doc.subject !== subjectFilter) return false;
-
-                if (searchQuery) {
-                    const haystack = `${doc.title} ${doc.subject} ${doc.grade} ${doc.term} ${doc.category} ${doc.author} ${doc.description}`.toLowerCase();
-                    if (!haystack.includes(searchQuery)) return false;
-                }
-                return true;
-            });
-
-            // Sorting
-            if (sortFilter === "downloads") {
-                filtered.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
-            } else if (sortFilter === "title") {
-                filtered.sort((a, b) => a.title.localeCompare(b.title));
-            } else {
-                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-            }
-
-            const grid = document.getElementById("documents-grid");
-            const emptyState = document.getElementById("empty-state");
-            const countLabel = document.getElementById("filtered-count-label");
-
-            countLabel.textContent = `${filtered.length} document${filtered.length === 1 ? "" : "s"} found`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-            grid.innerHTML = filtered.map(doc => createDocumentCardHTML(doc)).join("");
-        }
-
-        function getCategoryBadgeStyle(category) {
-            switch (category) {
-                case "Term Examination":
-                    return { bg: "bg-rose-50 text-rose-700 border-rose-200", icon: "fa-file-signature", short: "EXAM" };
-                case "Budget of Work":
-                    return { bg: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: "fa-list-check", short: "BOW" };
-                case "Table of Specifications":
-                    return { bg: "bg-amber-50 text-amber-700 border-amber-200", icon: "fa-table-cells", short: "TOS" };
-                case "Daily Lesson Log":
-                    return { bg: "bg-sky-50 text-sky-700 border-sky-200", icon: "fa-chalkboard-user", short: "DLL" };
-                default:
-                    return { bg: "bg-slate-100 text-slate-700 border-slate-200", icon: "fa-file", short: "DOC" };
-            }
-        }
-
-        function createDocumentCardHTML(doc) {
-            const badge = getCategoryBadgeStyle(doc.category);
-            const gitSyncedBadge = doc.githubUrl
-                ? `<a href="${doc.githubUrl}" target="_blank" rel="noopener" title="Stored on GitHub Repository" class="text-slate-400 hover:text-navy-900 transition-colors"><i class="fa-brands fa-github"></i></a>`
-                : "";
-
-            return `
-                <article class="bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-400/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between p-5 group">
-                    <div>
-                        <!-- Top Badges -->
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${badge.bg}">
-                                <i class="fa-solid ${badge.icon}"></i>
-                                ${doc.category}
-                            </span>
-                            <div class="flex items-center gap-2">
-                                ${gitSyncedBadge}
-                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white">
-                                    ${doc.grade} • ${doc.term}
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Subject Pill -->
-                        <div class="text-xs font-semibold text-emerald-700 mb-1 flex items-center gap-1.5">
-                            <i class="fa-solid fa-book-open text-[11px]"></i>
-                            <span>${escapeHTML(doc.subject)}</span>
-                        </div>
-
-                        <!-- Title -->
-                        <h3 class="font-display font-bold text-base text-slate-900 group-hover:text-navy-800 transition-colors line-clamp-2 mb-2">
-                            ${escapeHTML(doc.title)}
-                        </h3>
-
-                        <!-- Description -->
-                        <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-4">
-                            ${escapeHTML(doc.description || "Verified curriculum material ready for classroom instruction and teacher reference.")}
-                        </p>
-                    </div>
-
-                    <!-- Card Footer -->
-                    <div class="pt-3.5 border-t border-slate-100 space-y-3">
-                        <div class="flex items-center justify-between text-[11px] text-slate-500">
-                            <span class="truncate max-w-[65%]" title="${escapeHTML(doc.author)}">
-                                <i class="fa-solid fa-user-tie mr-1 text-slate-400"></i>${escapeHTML(doc.author)}
-                            </span>
-                            <span>
-                                <i class="fa-solid fa-download mr-1 text-emerald-600"></i><strong id="dl-count-${doc.id}">${doc.downloads || 0}</strong> • ${doc.fileType || "DOC"}
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="openPreviewModal('${doc.id}')" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
-                                <i class="fa-solid fa-eye"></i>
-                                <span>Preview</span>
-                            </button>
-                            <button onclick="downloadDocument('${doc.id}')" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors">
-                                <i class="fa-solid fa-file-arrow-down"></i>
-                                <span>Download</span>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
-
-        /**
-         * Upload Modal Logic
-         */
-        function openUploadModal() {
-            const modal = document.getElementById("upload-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            updateUploadSubjects();
-            updateUploadGithubNotice();
-        }
-
-        function openUploadModalWithCurrentFilters() {
-            const grade = document.getElementById("filter-grade").value;
-            const term = document.getElementById("filter-term").value;
-            const subject = document.getElementById("filter-subject").value;
-
-            if (grade !== "ALL") document.getElementById("up-grade").value = grade;
-            if (term !== "ALL") document.getElementById("up-term").value = term;
-            updateUploadSubjects();
-            if (subject !== "ALL") document.getElementById("up-subject").value = subject;
-            if (activeCategory !== "ALL") document.getElementById("up-category").value = activeCategory;
-
-            openUploadModal();
-        }
-
-        function closeUploadModal() {
-            const modal = document.getElementById("upload-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function updateUploadSubjects() {
-            const grade = document.getElementById("up-grade").value;
-            const term = document.getElementById("up-term").value;
-            const upSubject = document.getElementById("up-subject");
-            const subjects = getSubjectsForGradeAndTerm(grade, term);
-
-            upSubject.innerHTML = "";
-            subjects.forEach(subj => {
-                const opt = document.createElement("option");
-                opt.value = subj;
-                opt.textContent = subj;
-                upSubject.appendChild(opt);
-            });
-        }
-
-        function handleFileSelected(input) {
-            const file = input.files[0];
-            const placeholder = document.getElementById("file-placeholder");
-            const selectedInfo = document.getElementById("file-selected-info");
-
-            if (file) {
-                placeholder.classList.add("hidden");
-                selectedInfo.classList.remove("hidden");
-                selectedInfo.classList.add("flex");
-                document.getElementById("selected-filename").textContent = file.name;
-                document.getElementById("selected-filesize").textContent = `(${formatBytes(file.size)})`;
-            } else {
-                placeholder.classList.remove("hidden");
-                selectedInfo.classList.add("hidden");
-            }
-        }
-
-        async function handleDocumentUpload(event) {
-            event.preventDefault();
-            const fileInput = document.getElementById("up-file");
-            const file = fileInput.files[0];
-            if (!file) {
-                showToast("Please select a file to upload.", "error");
-                return;
-            }
-
-            if (file.size > 4.5 * 1024 * 1024) {
-                showToast("File exceeds 4.5MB limit. Please compress your file before uploading.", "error");
-                return;
-            }
-
-            const submitBtn = document.getElementById("up-submit-btn");
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Uploading...</span>`;
-
-            try {
-                const base64DataUrl = await readFileAsDataURL(file);
-                const ext = file.name.split(".").pop().toUpperCase();
-
-                const newDoc = {
-                    id: "doc-" + Date.now(),
-                    grade: document.getElementById("up-grade").value,
-                    term: document.getElementById("up-term").value,
-                    subject: document.getElementById("up-subject").value,
-                    category: document.getElementById("up-category").value,
-                    title: document.getElementById("up-title").value.trim(),
-                    author: document.getElementById("up-author").value.trim(),
-                    description: document.getElementById("up-description").value.trim(),
-                    fileName: file.name,
-                    fileType: ext,
-                    fileSize: formatBytes(file.size),
-                    fileDataUrl: base64DataUrl,
-                    downloads: 0,
-                    date: new Date().toISOString().split("T")[0]
-                };
-
-                // If GitHub PAT & Repo are configured, push directly to GitHub Repository!
-                if (githubConfig.owner && githubConfig.repo && githubConfig.token) {
-                    try {
-                        const ghResult = await pushDocumentToGithub(newDoc, base64DataUrl);
-                        if (ghResult && ghResult.content && ghResult.content.html_url) {
-                            newDoc.githubUrl = ghResult.content.html_url;
-                        }
-                        showToast("Uploaded & committed directly to your GitHub Repository!", "success");
-                    } catch (ghErr) {
-                        console.error("GitHub push error:", ghErr);
-                        showToast("Saved locally, but GitHub API push failed: " + ghErr.message, "warning");
-                    }
-                } else {
-                    showToast("Document published to the Teacher's Document Bank!", "success");
-                }
-
-                documentsList.unshift(newDoc);
-                saveDocumentsToStorage();
-                renderDocuments();
-
-                // Reset form & close modal
-                document.getElementById("upload-form").reset();
-                handleFileSelected({ files: [] });
-                closeUploadModal();
-            } catch (err) {
-                showToast("Error processing uploaded file.", "error");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fa-solid fa-upload"></i><span>Publish to Document Bank</span>`;
-            }
-        }
-
-        function readFileAsDataURL(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        /**
-         * Download & Preview System
-         */
-        function downloadDocument(docId) {
-            const doc = documentsList.find(d => d.id === docId);
-            if (!doc) return;
-
-            doc.downloads = (doc.downloads || 0) + 1;
-            saveDocumentsToStorage();
-
-            const countEl = document.getElementById(`dl-count-${doc.id}`);
-            if (countEl) countEl.textContent = doc.downloads;
-
-            const link = document.createElement("a");
-            if (doc.fileDataUrl) {
-                link.href = doc.fileDataUrl;
-            } else {
-                const textPayload = `${doc.title}\nGrade: ${doc.grade} | Term: ${doc.term} | Subject: ${doc.subject}\nCategory: ${doc.category}\nAuthor: ${doc.author}\nDate: ${doc.date}\n====================================================================\n\n${doc.sampleContent || doc.description}`;
-                const blob = new Blob([textPayload], { type: "text/plain;charset=utf-8" });
-                link.href = URL.createObjectURL(blob);
-            }
-
-            link.download = doc.fileName || `${doc.title.replace(/[^a-z0-9]/gi, "_")}.txt`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-
-            showToast(`Downloading "${doc.fileName}"...`, "success");
-        }
-
-        function openPreviewModal(docId) {
-            const doc = documentsList.find(d => d.id === docId);
-            if (!doc) return;
-
-            const badge = getCategoryBadgeStyle(doc.category);
-            document.getElementById("prev-badge").textContent = badge.short;
-            document.getElementById("prev-title").textContent = doc.title;
-            document.getElementById("prev-grade-term").textContent = `${doc.grade} • ${doc.term}`;
-            document.getElementById("prev-subject").textContent = doc.subject;
-            document.getElementById("prev-author").textContent = doc.author;
-            document.getElementById("prev-fileinfo").textContent = `${doc.fileType || "FILE"} • ${doc.fileSize || "Ready"}`;
-
-            const previewArea = document.getElementById("prev-content-area");
-            if (doc.sampleContent) {
-                previewArea.textContent = doc.sampleContent;
-            } else {
-                previewArea.textContent = `FILE ATTACHMENT READY FOR DOWNLOAD\n--------------------------------------------------\nFilename: ${doc.fileName}\nFormat:   ${doc.fileType} (${doc.fileSize})\nGrade:    ${doc.grade} (${doc.term})\nSubject:  ${doc.subject}\nCategory: ${doc.category}\nAuthor:   ${doc.author}\n\nNotes:\n${doc.description || "Uploaded by faculty contributor. Click 'Download File' below to open the full document on your device."}`;
-            }
-
-            const dlBtn = document.getElementById("prev-download-btn");
-            dlBtn.onclick = () => downloadDocument(doc.id);
-
-            const modal = document.getElementById("preview-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closePreviewModal() {
-            const modal = document.getElementById("preview-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        /**
-         * GitHub Repository REST API Integration
-         */
-        function loadGithubConfig() {
-            try {
-                const saved = localStorage.getItem("bnhs_bfrc_github_config");
-                if (saved) {
-                    githubConfig = JSON.parse(saved);
-                    document.getElementById("gh-owner").value = githubConfig.owner || "";
-                    document.getElementById("gh-repo").value = githubConfig.repo || "";
-                    document.getElementById("gh-branch").value = githubConfig.branch || "main";
-                    document.getElementById("gh-token").value = githubConfig.token || "";
-                }
-            } catch (e) {
-                console.warn(e);
-            }
-            updateGithubStatusUI();
-        }
-
-        function saveGithubConfig(e) {
-            e.preventDefault();
-            githubConfig = {
-                owner: document.getElementById("gh-owner").value.trim(),
-                repo: document.getElementById("gh-repo").value.trim(),
-                branch: document.getElementById("gh-branch").value.trim() || "main",
-                token: document.getElementById("gh-token").value.trim()
-            };
-            localStorage.setItem("bnhs_bfrc_github_config", JSON.stringify(githubConfig));
-            updateGithubStatusUI();
-            closeGithubModal();
-            showToast("BFRC GitHub repository settings saved!", "success");
-        }
-
-        function disconnectGithub() {
-            githubConfig = { owner: "", repo: "", branch: "main", token: "" };
-            localStorage.removeItem("bnhs_bfrc_github_config");
-            document.getElementById("gh-owner").value = "";
-            document.getElementById("gh-repo").value = "";
-            document.getElementById("gh-branch").value = "main";
-            document.getElementById("gh-token").value = "";
-            updateGithubStatusUI();
-            showToast("Disconnected GitHub repository. Using Local Browser Storage.", "info");
-        }
-
-        function updateGithubStatusUI() {
-            const indicator = document.getElementById("github-indicator");
-            const label = document.getElementById("github-btn-label");
-            const storageStat = document.getElementById("stat-storage-mode");
-
-            if (githubConfig.owner && githubConfig.repo && githubConfig.token) {
-                indicator.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-                label.textContent = `${githubConfig.repo}`;
-                storageStat.textContent = "GitHub Synced";
-            } else {
-                indicator.className = "w-2 h-2 rounded-full bg-gold-400";
-                label.textContent = "GitHub Sync";
-                storageStat.textContent = "Local + Git";
-            }
-            updateUploadGithubNotice();
-        }
-
-        function updateUploadGithubNotice() {
-            const targetText = document.getElementById("upload-target-text");
-            if (!targetText) return;
-            if (githubConfig.owner && githubConfig.repo && githubConfig.token) {
-                targetText.innerHTML = `Storage Target: <strong>GitHub (${escapeHTML(githubConfig.owner)}/${escapeHTML(githubConfig.repo)})</strong> — Auto-committing to repository`;
-            } else {
-                targetText.innerHTML = `Storage Target: <strong>Local Browser Repository</strong> (Connect GitHub in header to auto-push)`;
-            }
-        }
-
-        async function pushDocumentToGithub(doc, dataUrl) {
-            const base64Content = dataUrl.split(",")[1];
-            const safeGrade = doc.grade.replace(/\s+/g, "_");
-            const safeTerm = doc.term.replace(/\s+/g, "_");
-            const safeFile = doc.fileName.replace(/[^a-zA-Z0-9._-]/g, "_");
-            const repoPath = `documents/${safeGrade}/${safeTerm}/${Date.now()}_${safeFile}`;
-
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(githubConfig.owner)}/${encodeURIComponent(githubConfig.repo)}/contents/${repoPath}`;
-
-            const response = await fetch(apiUrl, {
-                method: "PUT",
-                headers: {
-                    "Authorization": `Bearer ${githubConfig.token}`,
-                    "Accept": "application/vnd.github+json",
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    message: `Upload ${doc.category}: ${doc.title} (${doc.grade} - ${doc.subject})`,
-                    content: base64Content,
-                    branch: githubConfig.branch || "main"
-                })
-            });
-
-            if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                throw new Error(errData.message || `HTTP ${response.status}`);
-            }
-
-            return await response.json();
-        }
-
-        function exportManifestJson() {
-            const manifestData = {
-                institution: "BINOWANG NHS Faculty Resource Center (BFRC)",
-                tagline: "Centralizing Excellence in Teaching and Learning",
-                exportedAt: new Date().toISOString(),
-                totalDocuments: documentsList.length,
-                documents: documentsList.map(({ fileDataUrl, ...meta }) => meta)
-            };
-            const blob = new Blob([JSON.stringify(manifestData, null, 2)], { type: "application/json" });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.download = "manifest.json";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast("Exported manifest.json for static GitHub Pages hosting!", "success");
-        }
-
-        async function syncFromGithubRepo() {
-            const owner = document.getElementById("gh-owner").value.trim();
-            const repo = document.getElementById("gh-repo").value.trim();
-            const branch = document.getElementById("gh-branch").value.trim() || "main";
-
-            if (!owner || !repo) {
-                showToast("Please enter GitHub Username and Repository Name first.", "warning");
-                return;
-            }
-
-            try {
-                const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
-                const headers = { "Accept": "application/vnd.github+json" };
-                const token = document.getElementById("gh-token").value.trim();
-                if (token) headers["Authorization"] = `Bearer ${token}`;
-
-                const res = await fetch(url, { headers });
-                if (!res.ok) throw new Error(`Repository not accessible (HTTP ${res.status})`);
-                const data = await res.json();
-
-                const docFiles = (data.tree || []).filter(item => item.type === "blob" && item.path.startsWith("documents/"));
-                showToast(`Connected! Found ${docFiles.length} file(s) inside /documents/ in ${owner}/${repo}.`, "success");
-            } catch (err) {
-                showToast("GitHub Sync Check: " + err.message, "error");
-            }
-        }
-
-        function openGithubModal() {
-            const modal = document.getElementById("github-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeGithubModal() {
-            const modal = document.getElementById("github-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        /**
-         * Stats & Utility Helpers
-         */
-        function updateStats() {
-            document.getElementById("stat-total-docs").textContent = documentsList.length;
-            document.getElementById("stat-total-subjects").textContent = ALL_CURRICULUM_SUBJECTS.length;
-        }
-
-        function formatBytes(bytes) {
-            if (!bytes || bytes === 0) return "0 B";
-            const k = 1024;
-            const sizes = ["B", "KB", "MB"];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
-        }
-
-        function escapeHTML(str) {
-            if (!str) return "";
-            return str.replace(/[&<>"']/g, m => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            })[m]);
-        }
-
-        function showToast(message, type = "info") {
-            const container = document.getElementById("toast-container");
-            const toast = document.createElement("div");
-
-            const colors = {
-                success: "bg-emerald-600 text-white border-emerald-500",
-                error: "bg-rose-600 text-white border-rose-500",
-                warning: "bg-amber-500 text-navy-950 border-amber-400",
-                info: "bg-navy-900 text-white border-slate-700"
-            };
-            const icons = {
-                success: "fa-circle-check",
-                error: "fa-circle-exclamation",
-                warning: "fa-triangle-exclamation",
-                info: "fa-circle-info"
-            };
-
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-medium transition-all transform translate-y-0 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${escapeHTML(message)}</span>`;
-
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transform = "translateY(8px)";
-                setTimeout(() => toast.remove(), 300);
-            }, 3800);
-        }
-    </script>
+      } catch (e) {
+        // Fallback silently to localStorage when opened offline or before manifest is populated
+      }
+      updateSyncStatusLabel();
+    }
+
+    function exportManifest() {
+      const cleanManifest = documents.map(({ contentBase64, ...meta }) => meta);
+      const blob = new Blob([JSON.stringify(cleanManifest, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "manifest.json";
+      a.click();
+    }
+
+    function resetFilters() {
+      document.getElementById("filterGrade").value = "ALL";
+      document.getElementById("filterTerm").value = "ALL";
+      document.getElementById("filterCategory").value = "ALL";
+      document.getElementById("filterSearch").value = "";
+      handleGradeFilterChange();
+    }
+
+    function openModal(id) {
+      if (id === "githubModal") loadGithubConfigIntoForm();
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    // Initialize
+    updateUploadSubjects();
+    handleGradeFilterChange();
+    loadSharedManifest(false);
+  </script>
 </body>
 </html>
