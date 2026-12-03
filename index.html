@@ -4,45 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BINOWANG NHS Faculty Resource Center (BFRC)</title>
-  <link rel="icon" type="image/jpg" href="./bnhs-logo.jpg" />
+  <link rel="icon" type="image/png" href="./bnhs-logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
-    .glass-nav { background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px); }
-    .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #065f46 100%); }
+    .glass-nav {
+      background: rgba(11, 25, 20, 0.95);
+      backdrop-filter: blur(12px);
+    }
+    .campus-hero-bg {
+      background-image:
+        linear-gradient(
+          115deg,
+          rgba(9, 20, 16, 0.88) 0%,
+          rgba(12, 32, 25, 0.78) 52%,
+          rgba(15, 23, 42, 0.68) 100%
+        ),
+        url('./bnhs-campus.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      background-repeat: no-repeat;
+    }
+    .campus-login-bg {
+      background-image:
+        linear-gradient(
+          135deg,
+          rgba(9, 20, 16, 0.84) 0%,
+          rgba(15, 35, 28, 0.74) 50%,
+          rgba(15, 23, 42, 0.82) 100%
+        ),
+        url('./bnhs-campus.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .text-shadow-hero {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- ==================== UNIFIED FACULTY LOGIN GATE ==================== -->
-  <div id="loginGate" class="fixed inset-0 z-50 hero-gradient flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-200">
+  <div id="loginGate" class="fixed inset-0 z-50 campus-login-bg flex items-center justify-center p-4">
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-white/40">
       <div class="flex flex-col items-center text-center mb-6">
-       <div class="w-24 h-24 rounded-full bg-white p-1 shadow-lg ring-4 ring-amber-400/80 mb-3 overflow-hidden flex items-center justify-center">
-          <img src="./bnhs-logo.jpg" alt="Binowang National High School Official Seal" class="w-full h-full object-contain rounded-full" />
+        <div class="w-24 h-24 rounded-full bg-white p-1 shadow-lg ring-4 ring-amber-400/90 mb-3 overflow-hidden flex items-center justify-center">
+          <img src="./bnhs-logo.png" alt="Binowang National High School Official Seal" class="w-full h-full object-contain rounded-full" />
         </div>
-        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-[11px] font-bold uppercase tracking-wider mb-2">
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider mb-2">
           Restricted School Portal • School ID 304349
         </span>
         <h1 class="text-xl font-extrabold text-slate-900 leading-tight">
           BINOWANG NHS Faculty Resource Center
         </h1>
-        <p class="text-xs text-slate-500 mt-1">Centralizing Excellence in Teaching and Learning</p>
+        <p class="text-xs text-slate-600 mt-1 font-medium">Centralizing Excellence in Teaching and Learning</p>
       </div>
 
       <form id="loginForm" onsubmit="handleFacultyLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Unified Faculty Username</label>
-          <input id="loginUser" type="text" required autocomplete="username" placeholder="Enter school username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-700 outline-none" />
+          <input id="loginUser" type="text" required autocomplete="username" placeholder="Enter school username" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-700 outline-none" />
         </div>
 
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Faculty Password</label>
           <div class="relative">
-            <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Enter faculty password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-16 text-sm focus:ring-2 focus:ring-blue-700 outline-none" />
+            <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Enter faculty password" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 pr-16 text-sm focus:ring-2 focus:ring-emerald-700 outline-none" />
             <button type="button" onclick="togglePasswordVisibility('loginPass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-800">
               Show
             </button>
@@ -53,13 +84,13 @@
           Invalid faculty credentials. Access is restricted to Binowang NHS personnel only.
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-blue-800 text-white font-bold text-sm shadow-lg transition">
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg transition">
           Sign In to BFRC Portal
         </button>
       </form>
 
-      <div class="mt-6 pt-4 border-t border-slate-100 text-center text-[11px] text-slate-400">
-        Authorized Binowang National High School Faculty Only.<br/>
+      <div class="mt-6 pt-4 border-t border-slate-200/80 text-center text-[11px] text-slate-500">
+        Fatima, Paquibato District, Davao City • Est. 1979<br/>
         Need assistance? Contact the BNHS ICT Coordinator.
       </div>
     </div>
@@ -69,78 +100,87 @@
   <div id="portalWrapper" class="hidden flex-col min-h-screen">
 
     <!-- Top Navigation -->
-    <header class="glass-nav text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+    <header class="glass-nav text-white sticky top-0 z-40 border-b border-emerald-950 shadow-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div class="flex items-center gap-3">
-         <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md ring-2 ring-amber-400 overflow-hidden flex items-center justify-center shrink-0">
-          <img src="./bnhs-logo.jpg" alt="BNHS Logo" class="w-full h-full object-contain rounded-full" />
-        </div>
+          <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md ring-2 ring-amber-400 overflow-hidden flex items-center justify-center shrink-0">
+            <img src="./bnhs-logo.png" alt="BNHS Seal" class="w-full h-full object-contain rounded-full" />
+          </div>
           <div>
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
               BINOWANG NHS Faculty Resource Center <span class="text-amber-400">(BFRC)</span>
             </h1>
-            <p class="text-[11px] text-slate-300 hidden sm:block">Centralizing Excellence in Teaching and Learning</p>
+            <p class="text-[11px] text-emerald-200/90 hidden sm:block">Centralizing Excellence in Teaching and Learning</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <a href="#analytics" class="hidden lg:inline-flex px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 border border-emerald-700/60 text-xs font-semibold text-emerald-200 transition">
+          <a href="#analytics" class="hidden lg:inline-flex px-3 py-1.5 rounded-lg bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-600/50 text-xs font-semibold text-emerald-100 transition">
             Monitoring &amp; Analytics
           </a>
-          <button onclick="openModal('githubModal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
-            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <button onclick="openModal('githubModal')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             <span class="hidden md:inline">GitHub Sync</span>
           </button>
           <button onclick="openModal('uploadModal')" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
             <span>+ Upload Resource</span>
           </button>
-          <button onclick="handleLogout()" title="Lock Portal" class="px-3 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-800 border border-rose-700/60 text-xs font-semibold text-rose-200 transition">
+          <button onclick="handleLogout()" title="Lock Portal" class="px-3 py-1.5 rounded-lg bg-rose-950/90 hover:bg-rose-800 border border-rose-700/60 text-xs font-semibold text-rose-200 transition">
             Lock
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="hero-gradient text-white py-10 sm:py-12 border-b border-slate-800">
+    <!-- Hero Banner with Campus Photograph -->
+    <section class="campus-hero-bg text-white py-12 sm:py-16 border-b border-emerald-950 shadow-inner">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold mb-3">
-            Grades 7–12 Official Academic Repository • Terms 1, 2 &amp; 3
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2.5">
-            BINOWANG NHS Faculty Resource Center (BFRC)
-          </h2>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
-            <strong>Centralizing Excellence in Teaching and Learning.</strong> Preview, share, edit, and download standardized Term Examinations, Budgets of Work (BOW), Tables of Specifications (TOS), and Daily Lesson Logs (DLL) across Junior and Senior High School subjects.
+        <div class="max-w-4xl">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-4">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1 shadow-2xl ring-4 ring-amber-400/85 shrink-0 overflow-hidden">
+              <img src="./bnhs-logo.png" alt="Binowang National High School Official Seal" class="w-full h-full object-contain rounded-full" />
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/60 backdrop-blur-sm border border-amber-400/40 text-amber-300 text-xs font-bold mb-2">
+                Fatima, Paquibato District, Davao City • Grades 7–12 Academic Bank
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-shadow-hero">
+                BINOWANG NHS Faculty Resource Center (BFRC)
+              </h2>
+            </div>
+          </div>
+
+          <p class="text-slate-100 text-sm sm:text-base leading-relaxed mb-6 max-w-3xl text-shadow-hero">
+            <strong class="text-amber-300">Centralizing Excellence in Teaching and Learning.</strong> Preview, share, edit, and download standardized Term Examinations, Budgets of Work (BOW), Tables of Specifications (TOS), and Daily Lesson Logs (DLL) across Junior and Senior High School subjects.
           </p>
+
           <div class="flex flex-wrap gap-3">
-            <a href="#repository" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow transition">
+            <a href="#repository" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
               Browse Document Bank
             </a>
-            <a href="#analytics" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+            <a href="#analytics" class="px-5 py-2.5 rounded-xl bg-slate-950/65 hover:bg-slate-950/85 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm shadow transition">
               ICT Coordinator Compliance Monitor
             </a>
           </div>
         </div>
 
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-7">
-          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
-            <p class="text-xs text-slate-300">Total Uploaded</p>
-            <p id="statTotal" class="text-2xl font-extrabold text-white mt-0.5">0</p>
+        <!-- Quick Stats (Frosted Glass over Campus Background) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-9">
+          <div class="bg-slate-950/60 backdrop-blur-md border border-white/20 rounded-xl p-4 shadow-lg">
+            <p class="text-xs font-semibold text-slate-200">Total Uploaded</p>
+            <p id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">0</p>
           </div>
-          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
-            <p class="text-xs text-slate-300">Term Examinations</p>
-            <p id="statExams" class="text-2xl font-extrabold text-amber-300 mt-0.5">0</p>
+          <div class="bg-slate-950/60 backdrop-blur-md border border-white/20 rounded-xl p-4 shadow-lg">
+            <p class="text-xs font-semibold text-slate-200">Term Examinations</p>
+            <p id="statExams" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-0.5">0</p>
           </div>
-          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
-            <p class="text-xs text-slate-300">BOW &amp; TOS Files</p>
-            <p id="statBowTos" class="text-2xl font-extrabold text-emerald-300 mt-0.5">0</p>
+          <div class="bg-slate-950/60 backdrop-blur-md border border-white/20 rounded-xl p-4 shadow-lg">
+            <p class="text-xs font-semibold text-slate-200">BOW &amp; TOS Files</p>
+            <p id="statBowTos" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-0.5">0</p>
           </div>
-          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3.5">
-            <p class="text-xs text-slate-300">Daily Lesson Logs</p>
-            <p id="statDll" class="text-2xl font-extrabold text-sky-300 mt-0.5">0</p>
+          <div class="bg-slate-950/60 backdrop-blur-md border border-white/20 rounded-xl p-4 shadow-lg">
+            <p class="text-xs font-semibold text-slate-200">Daily Lesson Logs</p>
+            <p id="statDll" class="text-2xl sm:text-3xl font-extrabold text-sky-300 mt-0.5">0</p>
           </div>
         </div>
       </div>
@@ -149,14 +189,13 @@
     <!-- ==================== ICT COORDINATOR ANALYTICS & LACKING DOCUMENTS MONITOR ==================== -->
     <section id="analytics" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-        <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-400 text-[11px] font-extrabold uppercase tracking-wide">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-950 text-amber-400 text-[11px] font-extrabold uppercase tracking-wide">
                 ICT Coordinator Dashboard
               </span>
-              <span id="overallComplianceBadge" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-bold">
+              <span id="overallComplianceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-bold">
                 0% Overall Completion
               </span>
             </div>
@@ -171,7 +210,7 @@
           <div class="flex flex-wrap items-center gap-2.5">
             <div>
               <label class="sr-only">Monitor Term</label>
-              <select id="analyticsTermSelect" onchange="renderAnalyticsDashboard()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-slate-50 text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none">
+              <select id="analyticsTermSelect" onchange="renderAnalyticsDashboard()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-slate-50 text-slate-800 focus:ring-2 focus:ring-emerald-700 outline-none">
                 <option value="Term 1">Monitoring: Term 1</option>
                 <option value="Term 2">Monitoring: Term 2</option>
                 <option value="Term 3">Monitoring: Term 3</option>
@@ -184,7 +223,6 @@
           </div>
         </div>
 
-        <!-- Two-Column Analytics Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Graphical Bar Chart per Grade Level -->
           <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
@@ -193,20 +231,17 @@
                 <h4 class="text-sm font-extrabold text-slate-900">Uploads per Grade Level (Graphical View)</h4>
                 <span class="text-[11px] text-slate-500">Click any bar to filter</span>
               </div>
-              <div id="gradeBarChart" class="space-y-3.5">
-                <!-- Dynamic horizontal & vertical visual bars rendered here -->
-              </div>
+              <div id="gradeBarChart" class="space-y-3.5"></div>
             </div>
 
-            <!-- Legend -->
             <div class="mt-5 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> On Track (&ge;75%)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> On Track (&ge;75%)</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> In Progress (35–74%)</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Low / Call-Out (&lt;35%)</span>
             </div>
           </div>
 
-          <!-- Right: Lacking Documents Breakdown Across All Levels -->
+          <!-- Right: Lacking Documents Breakdown -->
           <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <h4 class="text-sm font-extrabold text-slate-900">Lacking Documents Across All Levels</h4>
@@ -217,9 +252,7 @@
             <p class="text-[11px] text-slate-500 mb-3">
               Required per subject: <strong>Term Exam</strong>, <strong>BOW</strong>, <strong>TOS</strong>, and <strong>DLL</strong>. Expand any grade level below to view specific missing subjects.
             </p>
-            <div id="lackingDocsContainer" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
-              <!-- Dynamic accordion cards per grade level rendered here -->
-            </div>
+            <div id="lackingDocsContainer" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -227,12 +260,11 @@
 
     <!-- Main Repository Filter & Grid -->
     <main id="repository" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
-      <!-- Filter Panel -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 mb-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Grade Level</label>
-            <select id="filterGrade" onchange="handleGradeFilterChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <select id="filterGrade" onchange="handleGradeFilterChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-700 outline-none">
               <option value="ALL">All Grades (7–12)</option>
               <option value="Grade 7">Grade 7 (JHS)</option>
               <option value="Grade 8">Grade 8 (JHS)</option>
@@ -245,7 +277,7 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Academic Term</label>
-            <select id="filterTerm" onchange="handleGradeFilterChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <select id="filterTerm" onchange="handleGradeFilterChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-700 outline-none">
               <option value="ALL">All Terms (1, 2, 3)</option>
               <option value="Term 1">Term 1</option>
               <option value="Term 2">Term 2</option>
@@ -255,14 +287,14 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Subject</label>
-            <select id="filterSubject" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <select id="filterSubject" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-700 outline-none">
               <option value="ALL">All Subjects</option>
             </select>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Document Category</label>
-            <select id="filterCategory" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+            <select id="filterCategory" onchange="renderDocuments()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-700 outline-none">
               <option value="ALL">All Categories</option>
               <option value="Term Examination">Term Examination</option>
               <option value="Budget of Work (BOW)">Budget of Work (BOW)</option>
@@ -273,7 +305,7 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Search Keyword</label>
-            <input id="filterSearch" oninput="renderDocuments()" type="text" placeholder="Title, teacher, topic..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none" />
+            <input id="filterSearch" oninput="renderDocuments()" type="text" placeholder="Title, teacher, topic..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-700 outline-none" />
           </div>
         </div>
 
@@ -281,7 +313,7 @@
           <p id="syncStatus" class="text-xs font-medium text-slate-600">Loading repository status...</p>
           <div class="flex items-center gap-4">
             <button onclick="loadSharedManifest(true)" class="text-xs font-semibold text-emerald-700 hover:underline">Refresh from GitHub</button>
-            <button onclick="resetFilters()" class="text-xs font-semibold text-blue-700 hover:underline">Reset All Filters</button>
+            <button onclick="resetFilters()" class="text-xs font-semibold text-slate-700 hover:underline">Reset All Filters</button>
           </div>
         </div>
       </div>
@@ -291,10 +323,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <p class="font-semibold text-slate-200">BINOWANG NHS Faculty Resource Center (BFRC)</p>
-        <p>Centralizing Excellence in Teaching and Learning • Protected School Portal</p>
+    <footer class="bg-[#0b1914] text-slate-300 text-xs py-6 border-t border-emerald-950 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img src="./bnhs-logo.png" alt="BNHS Seal" class="w-7 h-7 rounded-full bg-white p-0.5 object-contain" />
+          <p class="font-bold text-white">BINOWANG NHS Faculty Resource Center (BFRC)</p>
+        </div>
+        <p class="text-emerald-200/80">Fatima, Paquibato District, Davao City • Centralizing Excellence in Teaching and Learning</p>
       </div>
     </footer>
   </div>
@@ -350,11 +385,11 @@
   <!-- Document Preview Modal -->
   <div id="previewModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 z-50">
     <div class="bg-white rounded-2xl max-w-5xl w-full h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#0b1914] text-white border-b border-emerald-950">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 mb-0.5">
             <span id="prevBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-slate-950"></span>
-            <span id="prevFileName" class="text-[11px] text-slate-400 truncate"></span>
+            <span id="prevFileName" class="text-[11px] text-emerald-200/80 truncate"></span>
           </div>
           <h3 id="prevTitle" class="text-sm sm:text-base font-extrabold truncate">Document Preview</h3>
         </div>
@@ -362,7 +397,7 @@
           <button id="prevDownloadBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition">
             Download File
           </button>
-          <button onclick="closePreviewModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center">
+          <button onclick="closePreviewModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-lg font-bold flex items-center justify-center">
             &times;
           </button>
         </div>
@@ -429,12 +464,12 @@
 
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Select File (.pdf, .docx, .xlsx, .pptx, .txt) — Max 25MB *</label>
-          <input id="upFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+          <input id="upFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100" />
         </div>
 
         <div class="pt-3 flex justify-end gap-2">
           <button type="button" onclick="closeModal('uploadModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Cancel</button>
-          <button id="uploadSubmitBtn" type="submit" class="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow">Publish Document</button>
+          <button id="uploadSubmitBtn" type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold shadow">Publish Document</button>
         </div>
       </form>
     </div>
@@ -542,7 +577,7 @@
         </button>
         <div class="flex gap-2">
           <button onclick="closeModal('githubModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Close</button>
-          <button onclick="saveGithubConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Save Configuration</button>
+          <button onclick="saveGithubConfig()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Save Configuration</button>
         </div>
       </div>
     </div>
@@ -768,14 +803,13 @@
       document.getElementById("overallComplianceBadge").textContent = `${overallPct}% Overall Compliance (${selectedTerm === "ALL" ? "All Terms" : selectedTerm})`;
       document.getElementById("totalLackingBadge").textContent = `${totalLackingAcrossGrades} Lacking Files`;
 
-      // Render Graphical Bar Chart
       const chartContainer = document.getElementById("gradeBarChart");
       chartContainer.innerHTML = latestGradeStats.map(stat => {
         let barColor = "bg-rose-500";
         let statusTag = `<span class="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">Call-Out Needed</span>`;
         if (stat.pct >= 75) {
-          barColor = "bg-emerald-500";
-          statusTag = `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">On Track</span>`;
+          barColor = "bg-emerald-600";
+          statusTag = `<span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">On Track</span>`;
         } else if (stat.pct >= 35) {
           barColor = "bg-amber-400";
           statusTag = `<span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">In Progress</span>`;
@@ -784,14 +818,14 @@
         const barWidth = Math.max(stat.pct, stat.rawUploaded > 0 ? 4 : 0);
 
         return `
-          <div onclick="filterByGradeFromChart('${stat.grade}')" class="cursor-pointer group bg-white rounded-xl border border-slate-200/90 p-3 hover:border-blue-400 transition">
+          <div onclick="filterByGradeFromChart('${stat.grade}')" class="cursor-pointer group bg-white rounded-xl border border-slate-200/90 p-3 hover:border-emerald-500 transition">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-extrabold text-slate-900 group-hover:text-blue-700">${stat.grade}</span>
+                <span class="text-xs font-extrabold text-slate-900 group-hover:text-emerald-800">${stat.grade}</span>
                 ${statusTag}
               </div>
               <div class="text-xs font-bold text-slate-700">
-                <span class="text-blue-700">${stat.satisfied}</span> / ${stat.expected} <span class="text-slate-400 font-normal">(${stat.pct}%)</span>
+                <span class="text-emerald-800">${stat.satisfied}</span> / ${stat.expected} <span class="text-slate-400 font-normal">(${stat.pct}%)</span>
               </div>
             </div>
             <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
@@ -805,7 +839,6 @@
         `;
       }).join("");
 
-      // Render Lacking Documents Breakdown
       const lackingContainer = document.getElementById("lackingDocsContainer");
       lackingContainer.innerHTML = latestGradeStats.map(stat => {
         if (stat.lacking === 0) {
@@ -816,7 +849,6 @@
             </div>`;
         }
 
-        // Group missing items by subject for clean readability
         const bySubject = {};
         stat.missingList.forEach(item => {
           const key = selectedTerm === "ALL" ? `${item.subject} (${item.term})` : item.subject;
@@ -883,10 +915,10 @@
         const btn = document.getElementById("copyCalloutBtn");
         const orig = btn.innerHTML;
         btn.innerHTML = `<span>Copied Call-Out Notice!</span>`;
-        btn.classList.replace("bg-rose-600", "bg-emerald-600");
+        btn.classList.replace("bg-rose-600", "bg-emerald-700");
         setTimeout(() => {
           btn.innerHTML = orig;
-          btn.classList.replace("bg-emerald-600", "bg-rose-600");
+          btn.classList.replace("bg-emerald-700", "bg-rose-600");
         }, 2500);
       });
     }
@@ -953,12 +985,12 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800">${doc.grade}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800">${doc.term}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800">${doc.category}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">${doc.grade}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200">${doc.term}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800">${doc.category}</span>
             </div>
             <h4 class="font-bold text-slate-900 text-base leading-snug mb-1">${doc.title}</h4>
-            <p class="text-xs font-semibold text-blue-700 mb-3">${doc.subject}</p>
+            <p class="text-xs font-semibold text-emerald-800 mb-3">${doc.subject}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
             <div class="flex items-center justify-between text-[11px] text-slate-500">
@@ -967,7 +999,7 @@
             </div>
             <div class="flex items-center justify-between gap-1.5">
               <div class="flex items-center gap-1.5">
-                <button onclick="openEditModal('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                <button onclick="openEditModal('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
                   Edit
                 </button>
                 <button onclick="requestProtectedDelete('${doc.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
@@ -975,10 +1007,10 @@
                 </button>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="previewDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold transition">
+                <button onclick="previewDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition">
                   View
                 </button>
-                <button onclick="downloadDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition">
+                <button onclick="downloadDoc('${doc.id}')" class="px-3 py-1.5 rounded-xl bg-[#0b1914] hover:bg-emerald-800 text-white text-xs font-bold transition">
                   Download
                 </button>
               </div>
@@ -1094,12 +1126,12 @@
         } else {
           container.innerHTML = `
             <div class="max-w-md bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 font-extrabold flex items-center justify-center mx-auto mb-3 text-sm uppercase">${ext}</div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 font-extrabold flex items-center justify-center mx-auto mb-3 text-sm uppercase">${ext}</div>
               <h4 class="font-bold text-slate-900 text-base mb-2">Local Office File Ready</h4>
               <p class="text-xs text-slate-600 leading-relaxed mb-5">
                 Online preview for <strong>.${ext}</strong> files activates automatically once synced to your public GitHub repository. You can download and open this local file directly right now.
               </p>
-              <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold shadow transition">
+              <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow transition">
                 Download ${doc.fileName}
               </button>
             </div>`;
@@ -1111,7 +1143,7 @@
         <div class="max-w-md bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
           <h4 class="font-bold text-slate-900 text-base mb-2">Preview Unavailable for .${ext}</h4>
           <p class="text-xs text-slate-600 mb-5">Click below to download <strong>${doc.fileName}</strong> to your device.</p>
-          <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold">
+          <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
             Download File
           </button>
         </div>`;
