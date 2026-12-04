@@ -6,6 +6,7 @@
   <title>BINOWANG NHS Faculty Resource Center (BFRC)</title>
   <link rel="icon" type="image/png" href="./bnhs-logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1119,7 +1120,68 @@
         return;
       }
 
-      if (["doc", "docx", "xls", "xlsx", "ppt", "pptx"].includes(ext)) {
+     if (ext === "docx") {
+        container.innerHTML = `<p class="text-sm font-semibold text-slate-600">Rendering Word document preview...</p>`;
+        try {
+          let arrayBuffer;
+          if (doc.contentBase64) {
+            const blob = base64ToBlob(
+              doc.contentBase64,
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            );
+            arrayBuffer = await blob.arrayBuffer();
+          } else if (doc.storagePath && typeof getSignedFileUrl === "function") {
+            const signedUrl = await getSignedFileUrl(doc.storagePath, false);
+            const res = await fetch(signedUrl);
+            arrayBuffer = await res.arrayBuffer();
+          } else if (doc.downloadUrl) {
+            const res = await fetch(doc.downloadUrl);
+            arrayBuffer = await res.arrayBuffer();
+          }
+
+          if (!arrayBuffer) throw new Error("No file buffer available.");
+
+          const result = await mammoth.convertToHtml({ arrayBuffer });
+          container.innerHTML = `
+            <div class="w-full max-w-4xl h-full bg-white rounded-xl border border-slate-200 p-6 sm:p-10 overflow-auto shadow-inner">
+              <div class="prose max-w-none text-slate-800 text-sm leading-relaxed space-y-3">
+                ${result.value || "<p class='text-slate-500'>This document appears to be empty.</p>"}
+              </div>
+            </div>`;
+        } catch (err) {
+          console.error("DOCX preview error:", err);
+          container.innerHTML = `
+            <div class="max-w-md bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+              <h4 class="font-bold text-slate-900 text-base mb-2">Unable to Render .docx Preview</h4>
+              <p class="text-xs text-slate-600 mb-5">This file may be password-protected or saved in an older format. Download it below to open in Microsoft Word.</p>
+              <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+                Download ${doc.fileName}
+              </button>
+            </div>`;
+        }
+        return;
+      }
+
+      if (["doc", "xls", "xlsx", "ppt", "pptx"].includes(ext)) {
+        const remoteUrl = doc.downloadUrl || (doc.storagePath && typeof getSignedFileUrl === "function" ? await getSignedFileUrl(doc.storagePath, false) : null);
+        if (remoteUrl) {
+          const officeViewer = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(remoteUrl)}`;
+          container.innerHTML = `<iframe src="${officeViewer}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+        } else {
+          container.innerHTML = `
+            <div class="max-w-md bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 font-extrabold flex items-center justify-center mx-auto mb-3 text-sm uppercase">${ext}</div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">Local Office File Ready</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-5">
+                Online preview for <strong>.${ext}</strong> files activates automatically once synced to your cloud repository. You can download and open this local file directly right now.
+              </p>
+              <button onclick="downloadDoc('${doc.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow transition">
+                Download ${doc.fileName}
+              </button>
+            </div>`;
+        }
+        return;
+      } {
         if (doc.downloadUrl) {
           const officeViewer = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(doc.downloadUrl)}`;
           container.innerHTML = `<iframe src="${officeViewer}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
